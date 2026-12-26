@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Odyssée des Triangles — مغامرة المثلثات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--indigo:#4f46e5;--violet:#7c3aed;--emerald:#10b981;--rose:#f43f5e;--amber:#f59e0b;--ink:#1e1b4b;--muted:#64748b;--line:#e0e7ff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Nunito','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(1100px 600px at 8% -10%,#e0e7ff 0,transparent 60%),radial-gradient(900px 500px at 105% 5%,#fce7f3 0,transparent 55%),#f6f8ff}
+html[dir=rtl] body{font-family:'Cairo','Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
+.hidden{display:none!important}
+button{font-family:inherit}
+.deco{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.deco svg{position:absolute;opacity:.4;animation:floaty 16s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(9deg)}}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem 1rem;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:900;font-size:1.05rem;cursor:pointer;background:none;border:0;color:inherit;padding:0}
+.langsw{display:inline-flex;background:#eef2ff;border-radius:999px;padding:.2rem;border:2px solid var(--line)}
+.lang-btn{border:0;background:transparent;font-weight:800;padding:.35rem .9rem;border-radius:999px;cursor:pointer;color:var(--muted);font-size:.95rem;transition:all .15s}
+.lang-btn.on{background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;box-shadow:0 2px 6px rgba(79,70,229,.4)}
+.icon-btn{width:2.5rem;height:2.5rem;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;display:grid;place-items:center;transition:transform .12s}
+.icon-btn:hover{transform:scale(1.08)}
+.card{background:#fff;border-radius:1.5rem;border:2px solid var(--line);box-shadow:0 14px 30px -14px rgba(79,70,229,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:800;border-radius:1rem;padding:.75rem 1.4rem;transition:transform .12s,box-shadow .12s,background .15s;cursor:pointer;border:0;user-select:none;font-size:1rem}
+.btn:active{transform:translateY(2px)}
+.btn-primary{background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;box-shadow:0 5px 0 #3730a3,0 12px 20px -8px rgba(79,70,229,.6)}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-primary:active{box-shadow:0 2px 0 #3730a3;transform:translateY(3px)}
+.btn-amber{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#451a03;box-shadow:0 5px 0 #b45309}
+.btn-amber:active{box-shadow:0 2px 0 #b45309;transform:translateY(3px)}
+.btn-ghost{background:#fff;color:var(--indigo);border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--indigo);background:#eef2ff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .75rem;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:.9rem}
+.pill-indigo{background:#eef2ff;border-color:#c7d2fe;color:var(--indigo)}
+.pill-amber{background:#fffbeb;border-color:#fde68a;color:#b45309}
+.pill-rose{background:#fff1f2;border-color:#fecdd3}
+.step{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .7rem;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:.85rem;color:var(--muted)}
+.step-n{width:1.4rem;height:1.4rem;border-radius:999px;background:#eef2ff;display:grid;place-items:center;font-size:.75rem}
+.step-cur{border-color:var(--indigo);color:var(--indigo);background:#eef2ff}
+.step-cur .step-n{background:var(--indigo);color:#fff}
+.step-done{color:#059669;border-color:#a7f3d0}
+.step-done .step-n{background:var(--emerald);color:#fff}
+.step-link{width:1.1rem;height:2px;background:#c7d2fe}
+.opt{display:flex;align-items:center;gap:.75rem;width:100%;text-align:start;background:#fff;border:2.5px solid var(--line);border-radius:1rem;padding:.8rem 1rem;font-weight:800;font-size:1.02rem;color:var(--ink);cursor:pointer;transition:all .12s}
+.opt:hover:not(:disabled){border-color:var(--indigo);background:#eef2ff;transform:translateY(-2px)}
+.opt:disabled{cursor:default}
+.opt .key{flex:none;width:2rem;height:2rem;border-radius:.6rem;background:#eef2ff;color:var(--indigo);display:grid;place-items:center;font-weight:900}
+.opt.ok{border-color:var(--emerald);background:#ecfdf5}
+.opt.ok .key{background:var(--emerald);color:#fff}
+.opt.bad{border-color:var(--rose);background:#fff1f2;animation:shake .4s}
+.opt.bad .key{background:var(--rose);color:#fff}
+.opt.reveal{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(16,185,129,.25)}
+.fb{border-radius:1rem;padding:.8rem 1rem;font-weight:700;animation:pop .25s}
+.fb-ok{background:#ecfdf5;border:2px solid #6ee7b7;color:#065f46}
+.fb-bad{background:#fff1f2;border:2px solid #fda4af;color:#9f1239}
+.fb-title{font-weight:900;font-size:1.05rem;margin-bottom:.2rem}
+@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+svg.fig{width:100%;height:auto;display:block}
+svg text.lbl{font-family:'Nunito','Cairo',sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.prose p{margin:.5rem 0;font-size:1.05rem;line-height:1.75;font-weight:600}
+.prose ul,.prose ol{margin:.5rem 0;padding-inline-start:1.5rem;font-weight:600;line-height:1.85}
+.prose li::marker{color:var(--indigo)}
+.prose .tip{background:#fffbeb;border-inline-start:4px solid var(--amber);padding:.5rem .8rem;border-radius:.5rem}
+.k{color:var(--indigo)}.c1{color:#e11d48}.c2{color:#d97706}
+.mx{font-weight:800;white-space:nowrap}
+.crit{background:#fff;border:2px solid var(--line);border-radius:1.1rem;padding:.7rem;text-align:center;font-weight:700}
+.crit-tag{display:inline-block;background:var(--indigo);color:#fff;font-weight:900;border-radius:.6rem;padding:.1rem .6rem;letter-spacing:.05em}
+.crit-m{font-size:.8rem;color:var(--muted);font-weight:700;margin-top:.2rem}
+.slider-row{display:flex;align-items:center;gap:.75rem;font-weight:800;margin-top:.5rem}
+input[type=range]{flex:1;accent-color:var(--indigo);height:1.7rem;cursor:pointer}
+.island{display:flex;gap:1rem;align-items:center;background:#fff;border:2px solid var(--line);border-radius:1.4rem;padding:1rem;box-shadow:0 10px 24px -14px rgba(79,70,229,.4);transition:transform .15s}
+.island:hover{transform:translateY(-3px)}
+.island.locked{opacity:.62;filter:grayscale(.6)}
+.island-ic{width:4rem;height:4rem;flex:none}
+.stars{color:#f59e0b;font-size:1.35rem;letter-spacing:.1em}
+.star-big{display:inline-block;font-size:3.6rem;color:#cbd5e1;transition:color .2s}
+.star-big.on{color:#f59e0b;animation:starpop .5s}
+@keyframes starpop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.3) rotate(8deg)}100%{transform:scale(1)}}
+.mode-card{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:1.1rem .8rem;border-radius:1.4rem;border:2px solid var(--line);background:#fff;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s;font-weight:800;color:var(--ink)}
+.mode-card:hover{transform:translateY(-4px);border-color:var(--indigo);box-shadow:0 14px 24px -12px rgba(79,70,229,.5)}
+.mode-primary{background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;border-color:transparent}
+.mode-t{font-size:1.15rem;font-weight:900}
+.mode-s{font-size:.8rem;opacity:.85;font-weight:700}
+.stat{background:#eef2ff;border-radius:1rem;padding:.7rem .4rem}
+.stat-v{font-size:1.5rem;font-weight:900;color:var(--indigo)}
+.stat-k{font-size:.75rem;font-weight:800;color:var(--muted)}
+.mistake{border:2px solid #fde68a;background:#fffbeb;border-radius:1rem;padding:.7rem .9rem}
+.num-in{width:8rem;text-align:center;font-size:1.5rem;font-weight:900;border:3px solid var(--line);border-radius:1rem;padding:.4rem;outline:none;direction:ltr}
+.num-in:focus{border-color:var(--indigo)}
+.num-in.bad{border-color:var(--rose);animation:shake .4s}
+.cmp{width:100%;border-collapse:separate;border-spacing:0 .35rem;font-weight:800;font-size:.95rem}
+.cmp th,.cmp td{padding:.5rem .6rem;background:#f8fafc;text-align:center}
+.cmp th:first-child{text-align:start;background:#eef2ff;color:var(--indigo)}
+.cmp tr:first-child th{background:var(--indigo);color:#fff}
+.lab-tbl{width:100%;border-collapse:collapse;font-weight:800;font-size:.88rem;text-align:center}
+.lab-tbl th,.lab-tbl td{border:2px solid var(--line);padding:.35rem .3rem}
+.lab-tbl thead th{background:#eef2ff}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+.boss{width:4.6rem;flex:none}
+.boss-hit{animation:shake .45s}
+.boss-laugh{animation:pop .3s}
+.gainpop{animation:gain 1s forwards}
+@keyframes gain{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-26px);opacity:0}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+</style>
+</head>
+<body class="flex flex-col min-h-screen">
+<div class="deco" aria-hidden="true">
+  <svg style="top:-40px;left:-60px;width:320px;animation-duration:17s" viewBox="0 0 100 100"><polygon points="50,5 95,90 5,90" fill="#c7d2fe"/></svg>
+  <svg style="top:18%;right:-70px;width:280px;animation-duration:21s;animation-delay:-5s" viewBox="0 0 100 100"><polygon points="50,5 95,90 5,90" fill="#fbcfe8"/></svg>
+  <svg style="bottom:-60px;left:8%;width:360px;animation-duration:19s;animation-delay:-9s" viewBox="0 0 100 100"><polygon points="50,5 95,90 5,90" fill="#bbf7d0"/></svg>
+  <svg style="bottom:6%;right:12%;width:220px;animation-duration:15s;animation-delay:-3s" viewBox="0 0 100 100"><polygon points="50,5 95,90 5,90" fill="#fde68a"/></svg>
+</div>
+
+<header class="topbar">
+  <button class="brand" id="brandBtn" type="button">
+    <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><polygon points="6,54 34,54 18,12" fill="#c7d2fe" stroke="#4f46e5" stroke-width="4" stroke-linejoin="round"/><polygon points="26,54 58,54 44,22" fill="rgba(245,158,11,.4)" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/></svg>
+    <span id="brandTitle" class="hidden sm:inline"></span>
+  </button>
+  <div class="flex items-center gap-2">
+    <div class="langsw" role="group">
+      <button class="lang-btn" id="langFr" type="button">Français</button>
+      <button class="lang-btn" id="langAr" type="button">العربية</button>
+    </div>
+    <button class="icon-btn" id="soundBtn" type="button">🔊</button>
+    <button class="icon-btn hidden" id="homeBtn" type="button">🏠</button>
+  </div>
+</header>
+
+<main id="main" class="relative z-10 flex-1 px-3 sm:px-5 py-5"></main>
+<footer id="footer" class="relative z-10 text-center text-xs text-slate-400 py-3 font-semibold"></footer>
+<canvas id="fx"></canvas>
+
+<script>
+(() => {
+'use strict';
+
+/* ================= Utilities ================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const D2R = Math.PI / 180;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const rndInt = (a, b) => Math.floor(rnd(a, b + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fmt = n => String(Math.round(n * 10) / 10).replace('.', ',');
+const fmtInt = n => String(Math.round(n));
+const f1 = n => String(Math.round(n * 10) / 10);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const main = $('#main');
+
+function tween(dur, fn, done) {
+  const t0 = performance.now();
+  function frame(now) {
+    const k = Math.min(1, (now - t0) / dur);
+    fn(k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    if (k < 1) requestAnimationFrame(frame); else if (done) done();
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ================= i18n ================= */
+const I18N = {
+  fr: {
+    title: "L'Odyssée des Triangles", subtitle: "Triangles isométriques et triangles semblables",
+    tagline: "Explore deux îles, trie les triangles et défie le Gardien du Sommet !",
+    adventure: "Aventure", adventureSub: "4 niveaux : leçons, mini-jeux et quiz",
+    practice: "Entraînement libre", practiceSub: "Quiz sans fin, 3 vies, chrono",
+    lab: "Laboratoire", labSub: "Explore les transformations toi-même",
+    bestPractice: "Record d'entraînement", totalStars: "Étoiles gagnées",
+    lang: "Langue", sound: "Son", home: "Accueil",
+    mapTitle: "Choisis ton île", mapSub: "Termine un niveau pour débloquer le suivant.",
+    locked: "Verrouillé", unlockAll: "Débloquer tous les niveaux", resetProgress: "Réinitialiser la progression",
+    resetConfirm: "Effacer toute la progression ?",
+    level: "Niveau", play: "Jouer", done: "Terminé",
+    stepLesson: "Leçon", stepMini: "Mini-jeu", stepQuiz: "Quiz", stepSort: "Tri", stepBoss: "Défi",
+    next: "Continuer", prev: "Précédent", retry: "Rejouer", toMap: "Carte",
+    question: "Question", score: "Score", streak: "Série", precision: "Précision", bestStreak: "Meilleure série",
+    correct: "Bravo !", wrong: "Oups !", timeout: "Temps écoulé !",
+    yourAnswer: "Ta réponse", goodAnswer: "Bonne réponse", noAnswer: "Pas de réponse", noMistake: "Aucune erreur, parfait !", review: "À revoir",
+    levelDone: "Niveau terminé !", gameOver: "Partie terminée", bossFail: "Le Gardien t'a vaincu…", victory: "Victoire !",
+    victorySub: "Félicitations, tu maîtrises les triangles isométriques et semblables.",
+    nextLevel: "Niveau suivant", newRecord: "Nouveau record !", lessonOf: "Leçon {i}/{n}",
+    superpose: "Superposer", separate: "Séparer", supMsg: "Les deux triangles se superposent exactement : ils sont isométriques.",
+    sidesCorr: "Côtés correspondants", angsCorr: "Angles correspondants", showSol: "Voir la solution", hideSol: "Masquer la solution",
+    agrandissement: "Agrandissement", reduction: "Réduction", k1: "k = 1 : les triangles sont isométriques",
+    supTitle: "Jeu de la superposition", supHelp: "Glisse le triangle bleu et fais-le pivoter (poignée ronde) pour le superposer au triangle en pointillés.",
+    flip: "Miroir", reset: "Réinitialiser", hint: "Indice",
+    supOk: "Superposé ! Les côtés et les angles se correspondent : les triangles sont isométriques.",
+    supHint0: "Glisse simplement le triangle jusqu'à la cible.", supHint1: "Fais d'abord pivoter le triangle avec la poignée ronde, puis déplace-le.",
+    supHint2: "La cible est retournée : utilise le bouton « Miroir », puis fais pivoter et déplace le triangle.",
+    supR0: "Translation", supR1: "Rotation", supR2: "Rotation + symétrie",
+    homTitle: "Jeu de l'homothétie", homHelp: "Déplace le triangle orange et règle k pour obtenir le triangle en pointillés.",
+    homOk: "Les côtés sont proportionnels et les angles égaux : les triangles sont semblables.",
+    labHelp: "Glisse les sommets bleus pour modifier le triangle. Change de transformation et observe ce qui varie.",
+    trans: "Translation", rot: "Rotation", refl: "Symétrie axiale", hom: "Homothétie",
+    angle: "Angle", axis: "Axe", showMeasures: "Afficher les mesures", lengthsCm: "Longueurs en cm",
+    labIso: "Les longueurs et les angles sont conservés : les triangles sont isométriques.",
+    labSim: "Les angles sont conservés et les longueurs sont multipliées par k = {k} : les triangles sont semblables.",
+    labTransHelp: "Glisse le triangle orange pour le déplacer.",
+    bossName: "Gardien du Sommet", numHint: "Écris un nombre (ex. 8 ou 4,5)", triNo: "Triangle n°",
+    footer: "Astuce : tu peux changer de langue à tout moment avec les boutons en haut de la page."
+  },
+  ar: {
+    title: "مغامرة المثلثات", subtitle: "المثلثات المتقايسة والمثلثات المتشابهة",
+    tagline: "استكشف جزيرتين، صنّف المثلثات وتحدَّ حارس القمة!",
+    adventure: "المغامرة", adventureSub: "4 مستويات: دروس، ألعاب صغيرة واختبارات",
+    practice: "تدريب حر", practiceSub: "اختبار لا نهائي، 3 محاولات، وقت محدد",
+    lab: "المختبر", labSub: "استكشف التحويلات بنفسك",
+    bestPractice: "أفضل نتيجة في التدريب", totalStars: "النجوم المكتسبة",
+    lang: "اللغة", sound: "الصوت", home: "الرئيسية",
+    mapTitle: "اختر جزيرتك", mapSub: "أكمل مستوى لفتح المستوى التالي.",
+    locked: "مقفل", unlockAll: "فتح جميع المستويات", resetProgress: "إعادة تعيين التقدم",
+    resetConfirm: "هل تريد مسح كل التقدم؟",
+    level: "المستوى", play: "العب", done: "مكتمل",
+    stepLesson: "درس", stepMini: "لعبة صغيرة", stepQuiz: "اختبار", stepSort: "تصنيف", stepBoss: "تحدٍ",
+    next: "متابعة", prev: "السابق", retry: "أعد اللعب", toMap: "الخريطة",
+    question: "السؤال", score: "النقاط", streak: "السلسلة", precision: "الدقة", bestStreak: "أفضل سلسلة",
+    correct: "أحسنت!", wrong: "أوبس!", timeout: "انتهى الوقت!",
+    yourAnswer: "إجابتك", goodAnswer: "الإجابة الصحيحة", noAnswer: "بدون إجابة", noMistake: "لا أخطاء، ممتاز!", review: "للمراجعة",
+    levelDone: "اكتمل المستوى!", gameOver: "انتهت اللعبة", bossFail: "لقد هزمك الحارس…", victory: "انتصار!",
+    victorySub: "تهانينا، أنت تتقن المثلثات المتقايسة والمتشابهة.",
+    nextLevel: "المستوى التالي", newRecord: "رقم قياسي جديد!", lessonOf: "الدرس {i}/{n}",
+    superpose: "اطبق", separate: "افصل", supMsg: "المثلثان ينطبقان تمامًا: هما متقايسان.",
+    sidesCorr: "الأضلاع المتناظرة", angsCorr: "الزوايا المتناظرة", showSol: "اعرض الحل", hideSol: "أخفِ الحل",
+    agrandissement: "تكبير", reduction: "تصغير", k1: "k = 1: المثلثان متقايسان",
+    supTitle: "لعبة الانطباق", supHelp: "اسحب المثلث الأزرق وأدِره (المقبض الدائري) حتى ينطبق على المثلث المتقطع.",
+    flip: "اقلب", reset: "إعادة ضبط", hint: "تلميح",
+    supOk: "انطبقا! الأضلاع والزوايا المتناظرة متقايسة: المثلثان متقايسان.",
+    supHint0: "اسحب المثلث ببساطة إلى الهدف.", supHint1: "أدِر المثلث أولًا بالمقبض الدائري، ثم انقله.",
+    supHint2: "الهدف مقلوب: استعمل زر «اقلب»، ثم أدِر المثلث وانقله.",
+    supR0: "إزاحة", supR1: "دوران", supR2: "دوران + انعكاس",
+    homTitle: "لعبة التحاكي", homHelp: "انقل المثلث البرتقالي واضبط k حتى يطابق المثلث المتقطع.",
+    homOk: "الأضلاع متناسبة والزوايا متقايسة: المثلثان متشابهان.",
+    labHelp: "اسحب الرؤوس الزرقاء لتغيير المثلث. غيّر التحويل ولاحظ ما يتغير.",
+    trans: "إزاحة", rot: "دوران", refl: "انعكاس محوري", hom: "تحاكٍ (تكبير/تصغير)",
+    angle: "الزاوية", axis: "المحور", showMeasures: "إظهار القياسات", lengthsCm: "الأطوال بالسنتمتر",
+    labIso: "الأطوال والزوايا محفوظة: المثلثان متقايسان.",
+    labSim: "الزوايا محفوظة والأطوال مضروبة في k = {k}: المثلثان متشابهان.",
+    labTransHelp: "اسحب المثلث البرتقالي لنقله.",
+    bossName: "حارس القمة", numHint: "اكتب عددًا (مثل 8 أو 4,5)", triNo: "المثلث رقم",
+    footer: "تلميح: يمكنك تغيير اللغة في أي وقت عبر الأزرار في أعلى الصفحة."
+  }
+};
+let lang = 'fr';
+function t(k, v) {
+  let s = I18N[lang][k]; if (s == null) s = I18N.fr[k]; if (s == null) s = k;
+  if (v) for (const key in v) s = s.split('{' + key + '}').join(v[key]);
+  return s;
+}
+const L = o => (o == null ? '' : (typeof o === 'string' ? o : (o[lang] != null ? o[lang] : (o.fr || ''))));
+const M = s => `<bdi dir="ltr" class="mx">${s}</bdi>`;
+const arrow = () => (lang === 'ar' ? '←' : '→');
+
+/* ================= Save ================= */
+const KEY = 'odyssee-triangles-v1';
+let save = { lang: 'fr', sound: true, levels: {}, bestPractice: 0, unlockAll: false };
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { } }
+function loadSave() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) { const o = JSON.parse(raw); if (o && typeof o === 'object') save = Object.assign(save, o); }
+  } catch (e) { }
+  if (save.lang !== 'ar') save.lang = 'fr';
+  if (!save.levels || typeof save.levels !== 'object') save.levels = {};
+  if (typeof save.bestPractice !== 'number') save.bestPractice = 0;
+}
+const totalStars = () => LEVELS.reduce((n, l) => n + ((save.levels[l.id] && save.levels[l.id].stars) || 0), 0);
+
+/* ================= Audio ================= */
+const Sfx = (() => {
+  let ctx = null, muted = false;
+  function ac() {
+    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; } }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(freq, dur, type, vol, delay, slideTo) {
+    const c = ac(); if (!c || muted) return;
+    const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + (delay || 0);
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || .12, t0 + .015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + .03);
+  }
+  return {
+    click() { tone(660, .06, 'triangle', .07); },
+    correct() { tone(523, .12, 'triangle', .13); tone(659, .12, 'triangle', .13, .09); tone(784, .22, 'triangle', .13, .18); },
+    wrong() { tone(220, .28, 'sawtooth', .09, 0, 110); },
+    snap() { tone(880, .08, 'sine', .12); tone(1320, .18, 'sine', .1, .06); },
+    win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .24, 'triangle', .13, i * .12)); },
+    lose() { [392, 330, 262].forEach((f, i) => tone(f, .32, 'sawtooth', .07, i * .18)); },
+    star() { tone(988, .2, 'sine', .12, 0, 1480); },
+    tick() { tone(1000, .03, 'square', .035); },
+    setMuted(m) { muted = m; }
+  };
+})();
+
+/* ================= Confetti ================= */
+const FX = (() => {
+  let cv, c2, parts = [], raf = null;
+  function resize() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
+  function loop() {
+    c2.clearRect(0, 0, cv.width, cv.height);
+    for (const p of parts) {
+      p.x += p.vx; p.y += p.vy; p.vy += .25; p.vx *= .99; p.r += p.vr; p.life -= .012;
+      c2.save(); c2.translate(p.x, p.y); c2.rotate(p.r); c2.globalAlpha = Math.max(0, p.life); c2.fillStyle = p.c;
+      c2.beginPath(); c2.moveTo(0, -p.s / 2); c2.lineTo(p.s / 2, p.s / 2); c2.lineTo(-p.s / 2, p.s / 2); c2.closePath(); c2.fill(); c2.restore();
+    }
+    parts = parts.filter(p => p.life > 0 && p.y < cv.height + 40);
+    if (parts.length) raf = requestAnimationFrame(loop); else { raf = null; c2.clearRect(0, 0, cv.width, cv.height); }
+  }
+  return {
+    init() { cv = $('#fx'); c2 = cv.getContext('2d'); resize(); window.addEventListener('resize', resize); },
+    burst(n, x, y) {
+      n = n || 60; x = x == null ? window.innerWidth / 2 : x; y = y == null ? window.innerHeight * .35 : y;
+      const cols = ['#4f46e5', '#f59e0b', '#10b981', '#f43f5e', '#0ea5e9', '#a855f7'];
+      for (let i = 0; i < n; i++) { const a = rnd(0, Math.PI * 2), sp = rnd(3, 10); parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, s: rnd(7, 14), r: rnd(0, 6.28), vr: rnd(-.2, .2), c: pick(cols), life: 1 }); }
+      if (!raf) loop();
+    }
+  };
+})();
+
+/* ================= Geometry ================= */
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+function centroid(pts) { return [(pts[0][0] + pts[1][0] + pts[2][0]) / 3, (pts[0][1] + pts[1][1] + pts[2][1]) / 3]; }
+function centerPts(pts) { const c = centroid(pts); return pts.map(p => [p[0] - c[0], p[1] - c[1]]); }
+const triSides = pts => [dist(pts[1], pts[2]), dist(pts[2], pts[0]), dist(pts[0], pts[1])];
+function angleAt(v, p, q) {
+  const ux = p[0] - v[0], uy = p[1] - v[1], wx = q[0] - v[0], wy = q[1] - v[1];
+  return Math.acos(clamp((ux * wx + uy * wy) / (Math.hypot(ux, uy) * Math.hypot(wx, wy)), -1, 1)) / D2R;
+}
+const triAngles = pts => [angleAt(pts[0], pts[1], pts[2]), angleAt(pts[1], pts[2], pts[0]), angleAt(pts[2], pts[0], pts[1])];
+function triFromSides(a, b, c) { const x = (b * b + c * c - a * a) / (2 * c); return [[0, 0], [c, 0], [x, -Math.sqrt(Math.max(0, b * b - x * x))]]; }
+function triFromSAS(b, c, angA) { const r = angA * D2R; return [[0, 0], [c, 0], [b * Math.cos(r), -b * Math.sin(r)]]; }
+function triFromASA(angA, angB, c) {
+  const A = angA * D2R, B = angB * D2R, C = Math.PI - A - B, a = c * Math.sin(A) / Math.sin(C);
+  return [[0, 0], [c, 0], [c - a * Math.cos(B), -a * Math.sin(B)]];
+}
+function triFromSSA(b, c, angB) {
+  const B = angB * D2R, sC = c * Math.sin(B) / b, C1 = Math.asin(sC);
+  const mk = C => { const A = Math.PI - B - C, a = b * Math.sin(A) / Math.sin(B); return [[0, 0], [c, 0], [c - a * Math.cos(B), -a * Math.sin(B)]]; };
+  return [mk(C1), mk(Math.PI - C1)];
+}
+function rotPts(pts, deg, c) { const r = deg * D2R, cs = Math.cos(r), sn = Math.sin(r); return pts.map(p => { const dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * cs - dy * sn, c[1] + dx * sn + dy * cs]; }); }
+const reflPts = (pts, c) => pts.map(p => [2 * c[0] - p[0], p[1]]);
+const scalePts = (pts, k, c) => pts.map(p => [c[0] + k * (p[0] - c[0]), c[1] + k * (p[1] - c[1])]);
+const transPts = (pts, dx, dy) => pts.map(p => [p[0] + dx, p[1] + dy]);
+function bbox(pts) { const b = [1e9, 1e9, -1e9, -1e9]; for (const p of pts) { b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]); b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]); } return b; }
+function fitScale(pts, box) { const b = bbox(pts); return Math.min(box[2] / (b[2] - b[0]), box[3] / (b[3] - b[1])); }
+function fitPts(pts, box, maxS) {
+  const b = bbox(pts), s = Math.min(fitScale(pts, box), maxS || 1e9);
+  const ox = box[0] + (box[2] - (b[2] - b[0]) * s) / 2 - b[0] * s, oy = box[1] + (box[3] - (b[3] - b[1]) * s) / 2 - b[1] * s;
+  return { pts: pts.map(p => [p[0] * s + ox, p[1] * s + oy]), s };
+}
+function placePts(pts, cx, cy, s) { const b = bbox(pts); const ox = cx - (b[0] + b[2]) / 2 * s, oy = cy - (b[1] + b[3]) / 2 * s; return pts.map(p => [p[0] * s + ox, p[1] * s + oy]); }
+function sig(a, b, c) { const s = [a, b, c].sort((x, y) => x - y); return [s[1] / s[0], s[2] / s[0]]; }
+function sameShape(a1, b1, c1, a2, b2, c2) { const x = sig(a1, b1, c1), y = sig(a2, b2, c2); return Math.abs(x[0] - y[0]) < .03 && Math.abs(x[1] - y[1]) < .03; }
+
+/* ================= SVG drawing ================= */
+const ABC = ['A', 'B', 'C'], ABC2 = ["A'", "B'", "C'"];
+const SIDE_C = '#e11d48', ANG_C = '#d97706';
+const BLUE = { fill: 'rgba(79,70,229,.16)', stroke: '#4f46e5' };
+const ORANGE = { fill: 'rgba(245,158,11,.2)', stroke: '#d97706' };
+const polyPoints = pts => pts.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ');
+
+function triSVG(pts, o) {
+  o = o || {};
+  const V = pts, B = pts[1], C = pts[2], cen = centroid(pts);
+  const stroke = o.stroke || '#4f46e5', sw = o.sw || 3.2, fill = o.fill || 'rgba(79,70,229,.15)';
+  const txt = o.txt || '#1e1b4b', FS = o.fs || 19, sideCol = o.sideCol || null, arcCol = o.arcCol || stroke;
+  const names = o.names || null, sides = o.sides || null, angs = o.angs || null, arcs = o.arcs || null;
+  const dash = o.dash ? ' stroke-dasharray="9 7"' : '';
+  const seg = [[B, C], [C, pts[0]], [pts[0], B]];
+  let s = '<g>';
+  s += `<polygon points="${polyPoints(pts)}" fill="${fill}" stroke="none"/>`;
+  for (let i = 0; i < 3; i++) {
+    s += `<line x1="${f1(seg[i][0][0])}" y1="${f1(seg[i][0][1])}" x2="${f1(seg[i][1][0])}" y2="${f1(seg[i][1][1])}" stroke="${sideCol || stroke}" stroke-width="${sideCol ? sw + 1.2 : sw}" stroke-linecap="round"${dash}/>`;
+  }
+  const nxt = [B, C, pts[0]], prv = [C, pts[0], B];
+  for (let i = 0; i < 3; i++) {
+    const P = nxt[i], Q = prv[i];
+    let ux = P[0] - V[i][0], uy = P[1] - V[i][1], wx = Q[0] - V[i][0], wy = Q[1] - V[i][1];
+    const lu = Math.hypot(ux, uy) || 1, lw = Math.hypot(wx, wy) || 1;
+    ux /= lu; uy /= lu; wx /= lw; wy /= lw;
+    const ang = Math.acos(clamp(ux * wx + uy * wy, -1, 1)) / D2R;
+    if ((arcs && arcs[i]) || (angs && angs[i] != null)) {
+      const r = Math.min(o.arcR || 17, .32 * Math.min(lu, lw));
+      if (Math.abs(ang - 90) < .8 && o.rightSq !== false) {
+        const q = r * .9;
+        s += `<polyline points="${f1(V[i][0] + ux * q)},${f1(V[i][1] + uy * q)} ${f1(V[i][0] + (ux + wx) * q)},${f1(V[i][1] + (uy + wy) * q)} ${f1(V[i][0] + wx * q)},${f1(V[i][1] + wy * q)}" fill="none" stroke="${arcCol}" stroke-width="2.4"/>`;
+      } else {
+        const sweep = (ux * wy - uy * wx) > 0 ? 1 : 0;
+        s += `<path d="M${f1(V[i][0] + ux * r)} ${f1(V[i][1] + uy * r)} A${f1(r)} ${f1(r)} 0 0 ${sweep} ${f1(V[i][0] + wx * r)} ${f1(V[i][1] + wy * r)}" fill="none" stroke="${arcCol}" stroke-width="2.4"/>`;
+      }
+    }
+    if (angs && angs[i] != null) {
+      let bx = ux + wx, by = uy + wy; const lb = Math.hypot(bx, by) || 1; bx /= lb; by /= lb;
+      const half = Math.max(ang, 14) * D2R / 2;
+      let d = clamp(13 / Math.sin(half) + 9, 27, 76);
+      d = Math.min(d, .5 * Math.min(lu, lw) + 8);
+      s += `<text class="lbl" x="${f1(V[i][0] + bx * d)}" y="${f1(V[i][1] + by * d)}" font-size="${FS - 2}" fill="${o.angTxt || txt}">${angs[i]}</text>`;
+    }
+  }
+  if (names) {
+    for (let i = 0; i < 3; i++) {
+      const dx = V[i][0] - cen[0], dy = V[i][1] - cen[1], l = Math.hypot(dx, dy) || 1;
+      s += `<text class="lbl" x="${f1(V[i][0] + dx / l * 19)}" y="${f1(V[i][1] + dy / l * 19)}" font-size="${FS - 1}" fill="${txt}">${names[i]}</text>`;
+    }
+  }
+  if (sides) {
+    for (let i = 0; i < 3; i++) {
+      if (sides[i] == null) continue;
+      const mx = (seg[i][0][0] + seg[i][1][0]) / 2, my = (seg[i][0][1] + seg[i][1][1]) / 2;
+      const nx = mx - cen[0], ny = my - cen[1], l = Math.hypot(nx, ny) || 1;
+      s += `<text class="lbl" x="${f1(mx + nx / l * 17)}" y="${f1(my + ny / l * 17)}" font-size="${FS}" fill="${sideCol || txt}">${sides[i]}</text>`;
+    }
+  }
+  return s + '</g>';
+}
+function pairSVG(p1, p2, o1, o2, W, H) {
+  W = W || 600; H = H || 270;
+  const gap = 24, pad = 36;
+  const b1 = [pad, pad, (W - gap) / 2 - 2 * pad, H - 2 * pad], b2 = [(W + gap) / 2 + pad, pad, (W - gap) / 2 - 2 * pad, H - 2 * pad];
+  const s = Math.min(fitScale(p1, b1), fitScale(p2, b2));
+  return `<svg viewBox="0 0 ${W} ${H}" class="fig">${triSVG(fitPts(p1, b1, s).pts, o1)}${triSVG(fitPts(p2, b2, s).pts, o2)}</svg>`;
+}
+function oneSVG(pts, o, W, H) { W = W || 230; H = H || 170; return `<svg viewBox="0 0 ${W} ${H}" class="fig">${triSVG(fitPts(pts, [32, 28, W - 64, H - 56]).pts, o)}</svg>`; }
+function miniPair(p1, p2, s1, s2) {
+  const b1 = [22, 22, 104, 106], b2 = [134, 22, 104, 106], s = Math.min(fitScale(p1, b1), fitScale(p2, b2));
+  return triSVG(fitPts(p1, b1, s).pts, { sides: s1, fs: 14, sw: 2.6 }) + triSVG(fitPts(p2, b2, s).pts, { sides: s2, fs: 14, sw: 2.6, stroke: '#d97706', fill: 'rgba(245,158,11,.2)' });
+}
+function svgPt(svg, e) { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const m = svg.getScreenCTM(); if (!m) return [0, 0]; const p = pt.matrixTransform(m.inverse()); return [p.x, p.y]; }
+function drag(svg, el, onMove, onEnd, onStart) {
+  el.style.touchAction = 'none';
+  el.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    e.preventDefault();
+    try { el.setPointerCapture(e.pointerId); } catch (_) { }
+    if (onStart) onStart(svgPt(svg, e), e);
+    const move = ev => onMove(svgPt(svg, ev), ev);
+    const up = ev => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); if (onEnd) onEnd(ev); };
+    el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+}
+
+/* ================= Game state ================= */
+const state = { screen: 'home' };
+let P = null;
+let timers = [];
+function clearTimers() { timers.forEach(clearInterval); timers = []; }
+function every(ms, fn) { const id = setInterval(fn, ms); timers.push(id); return id; }
+
+/* ================= Lessons ================= */
+const LESSONS = {
+  l1: [
+    { title: { fr: "Les triangles isométriques", ar: "المثلثات المتقايسة" },
+      body: { fr: `<p>Deux triangles sont <b class="k">isométriques</b> s'ils sont <b>superposables</b> : ils ont exactement la même forme et les mêmes dimensions.</p><p class="tip">On dit aussi « triangles égaux » ou « triangles congruents ».</p>`,
+              ar: `<p>يكون المثلثان <b class="k">متقايسين</b> إذا كانا <b>قابلين للانطباق</b>: لهما نفس الشكل ونفس الأبعاد تمامًا.</p><p class="tip">يسميان أيضًا «مثلثين متطابقين».</p>` }, fig: 'sup' },
+    { title: { fr: "Que peut-on en dire ?", ar: "ماذا نستنتج؟" },
+      body: { fr: `<p>Dans deux triangles isométriques :</p><ul><li>les <b class="c1">côtés correspondants</b> sont égaux ;</li><li>les <b class="c2">angles correspondants</b> sont égaux.</li></ul><p>« Correspondants » veut dire qu'ils se superposent (${M("A")} avec ${M("A'")}, ${M("B")} avec ${M("B'")}…).</p>`,
+              ar: `<p>في مثلثين متقايسين:</p><ul><li><b class="c1">الأضلاع المتناظرة</b> متقايسة؛</li><li><b class="c2">الزوايا المتناظرة</b> متقايسة.</li></ul><p>«المتناظرة» تعني التي تنطبق على بعضها (${M("A")} مع ${M("A'")}، ${M("B")} مع ${M("B'")}…).</p>` }, fig: 'props' },
+    { title: { fr: "Les 3 critères d'isométrie", ar: "معايير التقايس الثلاثة" },
+      body: { fr: `<p>Pour prouver que deux triangles sont isométriques, il suffit de vérifier <b>un seul</b> de ces trois critères :</p>`,
+              ar: `<p>لإثبات أن مثلثين متقايسان، يكفي التحقق من <b>معيار واحد</b> من المعايير الثلاثة التالية:</p>` }, fig: 'crit' },
+    { title: { fr: "Attention aux pièges !", ar: "انتبه للفخاخ!" },
+      body: { fr: `<p><b>2 côtés égaux et un angle non compris égal</b> ne suffisent pas : ici ${M("AC = A'C' = 4")}, ${M("AB = A'B' = 6")} et ${M("∠B = ∠B' = 30°")}, mais les troisièmes côtés sont différents (7,8 cm et 2,6 cm).</p><p><b>3 angles égaux</b> ne suffisent pas non plus : les triangles sont seulement <i>semblables</i>.</p>`,
+              ar: `<p><b>ضلعان متقايسان وزاوية غير محصورة متقايسة</b> لا تكفي: هنا ${M("AC = A'C' = 4")}، ${M("AB = A'B' = 6")} و ${M("∠B = ∠B' = 30°")}، لكن الضلعين الثالثين مختلفان (7,8 سم و2,6 سم).</p><p><b>3 زوايا متقايسة</b> لا تكفي أيضًا: المثلثان <i>متشابهان</i> فقط.</p>` }, fig: 'trap' }
+  ],
+  l2: [
+    { title: { fr: "Les triangles semblables", ar: "المثلثات المتشابهة" },
+      body: { fr: `<p>Deux triangles sont <b class="k">semblables</b> s'ils ont la <b>même forme</b>, mais pas nécessairement la même taille.</p><p>L'un est un <b>agrandissement</b>, une <b>réduction</b> ou une reproduction de l'autre. Fais glisser le curseur ${M("k")} !</p>`,
+              ar: `<p>يكون المثلثان <b class="k">متشابهين</b> إذا كان لهما <b>نفس الشكل</b>، وليس بالضرورة نفس الحجم.</p><p>أحدهما <b>تكبير</b> أو <b>تصغير</b> أو نسخة من الآخر. حرّك المؤشر ${M("k")}!</p>` }, fig: 'sim' },
+    { title: { fr: "Que peut-on en dire ?", ar: "ماذا نستنتج؟" },
+      body: { fr: `<p>Dans deux triangles semblables :</p><ul><li>les <b class="c2">angles correspondants</b> sont égaux ;</li><li>les <b class="c1">côtés correspondants</b> sont <b>proportionnels</b>.</li></ul><p>Le coefficient de proportionnalité s'appelle le <b class="k">rapport de similitude</b> ${M("k")}.</p>`,
+              ar: `<p>في مثلثين متشابهين:</p><ul><li><b class="c2">الزوايا المتناظرة</b> متقايسة؛</li><li><b class="c1">الأضلاع المتناظرة</b> <b>متناسبة</b>.</li></ul><p>معامل التناسب يُسمى <b class="k">نسبة التشابه</b> ${M("k")}.</p>` }, fig: 'simprops' },
+    { title: { fr: "Les 3 critères de similitude", ar: "معايير التشابه الثلاثة" },
+      body: { fr: `<p>Pour prouver que deux triangles sont semblables, il suffit de vérifier <b>un seul</b> de ces trois critères :</p>`,
+              ar: `<p>لإثبات أن مثلثين متشابهان، يكفي التحقق من <b>معيار واحد</b> من المعايير الثلاثة التالية:</p>` }, fig: 'simcrit' },
+    { title: { fr: "Le rapport de similitude k", ar: "نسبة التشابه k" },
+      body: { fr: `<p>Le rapport de similitude est ${M("k = A'B' / AB")} (côté image ÷ côté initial).</p><ul><li>${M("k > 1")} : <b>agrandissement</b> ;</li><li>${M("0 < k < 1")} : <b>réduction</b> ;</li><li>${M("k = 1")} : les triangles sont <b>isométriques</b> (cas particulier).</li></ul>`,
+              ar: `<p>نسبة التشابه هي ${M("k = A'B' / AB")} (ضلع الصورة ÷ الضلع الأصلي).</p><ul><li>${M("k > 1")}: <b>تكبير</b>؛</li><li>${M("0 < k < 1")}: <b>تصغير</b>؛</li><li>${M("k = 1")}: المثلثان <b>متقايسان</b> (حالة خاصة).</li></ul>` }, fig: 'k' },
+    { title: { fr: "Exemple : calculer un côté", ar: "مثال: حساب ضلع" },
+      body: { fr: `<p>${M("ABC")} et ${M("A'B'C'")} sont semblables. On donne ${M("AB = 3")} cm, ${M("A'B' = 6")} cm et ${M("BC = 4")} cm. Combien mesure ${M("B'C'")} ?</p>`,
+              ar: `<p>${M("ABC")} و${M("A'B'C'")} متشابهان. نعطي ${M("AB = 3")} سم، ${M("A'B' = 6")} سم و${M("BC = 4")} سم. كم يبلغ ${M("B'C'")}؟</p>` }, fig: 'example' }
+  ],
+  l3: [
+    { title: { fr: "Isométriques ou semblables ?", ar: "متقايسة أم متشابهة؟" },
+      body: { fr: `<p>Les triangles isométriques sont des triangles semblables particuliers : leur rapport de similitude vaut ${M("k = 1")}.</p><p>Pour trier rapidement, compare les <b>formes</b> :</p>`,
+              ar: `<p>المثلثات المتقايسة هي مثلثات متشابهة خاصة: نسبة تشابهها ${M("k = 1")}.</p><p>للتصنيف بسرعة، قارن <b>الشكلين</b>:</p>` }, fig: 'table' },
+    { title: { fr: "La méthode", ar: "الطريقة" },
+      body: { fr: `<ol><li>Les <b>3 côtés</b> sont égaux deux à deux → <b>isométriques</b>.</li><li>Les <b>3 côtés</b> sont proportionnels (et pas égaux) → <b>semblables</b>.</li><li>Sinon → <b>ni l'un ni l'autre</b>.</li></ol><p class="tip">Astuce : deux triangles isométriques ont forcément des côtés de mêmes longueurs, même s'ils sont retournés ou tournés.</p>`,
+              ar: `<ol><li><b>الأضلاع الثلاثة</b> متقايسة مثنى مثنى ← <b>متقايسان</b>.</li><li><b>الأضلاع الثلاثة</b> متناسبة (وغير متقايسة) ← <b>متشابهان</b>.</li><li>وإلا ← <b>لا هذا ولا ذاك</b>.</li></ol><p class="tip">تلميح: المثلثان المتقايسان لهما دائمًا أضلاع بنفس الأطوال، حتى لو كانا مقلوبين أو مدورين.</p>` }, fig: 'sortdemo' }
+  ],
+  l4: [
+    { title: { fr: "Le Sommet : le défi final", ar: "القمة: التحدي الأخير" },
+      body: { fr: `<p>Le <b>Gardien du Sommet</b> a 10 points de vie. Chaque bonne réponse lui retire un point de vie. Tu as <b>3 vies</b> et <b>25 secondes</b> par question.</p><p>Rappels :</p><ul><li>Isométriques : ${M("SSS, SAS, ASA")}.</li><li>Semblables : ${M("AA, SSS, SAS")}.</li><li>${M("k = A'B' / AB")} et ${M("A'B' = k × AB")}.</li><li>La somme des angles d'un triangle vaut ${M("180°")}.</li></ul>`,
+              ar: `<p>لدى <b>حارس القمة</b> 10 نقاط حياة. كل إجابة صحيحة تسلبه نقطة حياة. لديك <b>3 محاولات</b> و<b>25 ثانية</b> لكل سؤال.</p><p>تذكير:</p><ul><li>متقايسان: ${M("SSS, SAS, ASA")}.</li><li>متشابهان: ${M("AA, SSS, SAS")}.</li><li>${M("k = A'B' / AB")} و ${M("A'B' = k × AB")}.</li><li>مجموع زوايا المثلث ${M("180°")}.</li></ul>` }, fig: 'boss' }
+  ]
+};
+
+const FIG = { idx: 0, sup: { on: false }, props: { sides: true, angs: false }, sim: { k: 1.5 }, k: { k: 1.5 }, ex: { show: false } };
+function resetFig() { FIG.idx = 0; FIG.sup.on = false; FIG.props.sides = true; FIG.props.angs = false; FIG.sim.k = 1.5; FIG.k.k = 1.5; FIG.ex.show = false; }
+
+const FIGS = {
+  sup(el) {
+    const st = FIG.sup, base = [[70, 225], [250, 225], [130, 85]], c = centroid(base);
+    const dx = c[0] - 450, dy = c[1] - 190;
+    const mov = base.map(p => [p[0] - c[0] + 450, p[1] - c[1] + 190]);
+    el.innerHTML = `<svg viewBox="0 0 600 290" class="fig">${triSVG(base, { ...BLUE, sw: 4 })}
+      <g id="supM" transform="translate(${st.on ? f1(dx) : 0} ${st.on ? f1(dy) : 0}) rotate(${st.on ? 0 : 28} 450 190)" opacity="${st.on ? .6 : 1}">${triSVG(mov, { ...ORANGE, sw: 4 })}</g>
+      <text x="300" y="42" text-anchor="middle" font-size="38" font-weight="900" fill="#10b981" opacity="${st.on ? 1 : 0}">≅</text></svg>
+      <div class="flex justify-center mt-2"><button class="btn btn-amber" id="supB" type="button">${st.on ? t('separate') : t('superpose')}</button></div>
+      <p id="supT" class="text-center font-extrabold mt-2 ${st.on ? 'text-emerald-600' : 'text-slate-400'}">${st.on ? t('supMsg') : '&nbsp;'}</p>`;
+    $('#supB').addEventListener('click', () => {
+      const from = st.on ? 1 : 0, to = st.on ? 0 : 1; st.on = !st.on; Sfx.click();
+      const g = $('#supM'); if (!g) return;
+      const btn = $('#supB'), txt = $('#supT'), eq = $('text[fill="#10b981"]', el);
+      btn.textContent = st.on ? t('separate') : t('superpose');
+      txt.innerHTML = '&nbsp;'; txt.className = 'text-center font-extrabold mt-2 text-slate-400';
+      if (eq) eq.setAttribute('opacity', 0);
+      tween(800, e => { const k = from + (to - from) * e; g.setAttribute('transform', `translate(${f1(dx * k)} ${f1(dy * k)}) rotate(${f1(28 * (1 - k))} 450 190)`); g.setAttribute('opacity', 1 - .4 * k); }, () => {
+        if (st.on) { Sfx.snap(); const e2 = $('text[fill="#10b981"]', el); if (e2) e2.setAttribute('opacity', 1); const tx = $('#supT'); if (tx) { tx.textContent = t('supMsg'); tx.className = 'text-center font-extrabold mt-2 text-emerald-600'; } }
+      });
+    });
+  },
+  props(el) {
+    const st = FIG.props, p1 = triFromSides(3, 4, 5);
+    let p2 = rotPts(p1, 180, [2.5, 0]); p2 = reflPts(p2, [2.5, 0]);
+    const o = { names: ABC, sides: ['3', '4', '5'], sideCol: st.sides ? SIDE_C : null, arcs: st.angs ? [true, true, true] : null, arcCol: ANG_C, angs: st.angs ? ['37°', '53°', null] : null };
+    el.innerHTML = pairSVG(p1, p2, { ...BLUE, ...o }, { ...ORANGE, ...o, names: ABC2 }) +
+      `<div class="flex flex-wrap justify-center gap-2 mt-2">
+        <button class="btn ${st.sides ? 'btn-primary' : 'btn-ghost'}" id="prS" type="button">${t('sidesCorr')}</button>
+        <button class="btn ${st.angs ? 'btn-primary' : 'btn-ghost'}" id="prA" type="button">${t('angsCorr')}</button></div>`;
+    $('#prS').addEventListener('click', () => { st.sides = !st.sides; Sfx.click(); FIGS.props(el); });
+    $('#prA').addEventListener('click', () => { st.angs = !st.angs; Sfx.click(); FIGS.props(el); });
+  },
+  crit(el) {
+    const box = [34, 30, 192, 120];
+    const cards = [
+      { tag: 'SSS', tri: fitPts(triFromSides(5, 6, 7), box).pts, o: { sides: ['5', '6', '7'], sideCol: SIDE_C }, fr: "<b class='c1'>3 côtés</b> égaux deux à deux", ar: "<b class='c1'>3 أضلاع</b> متقايسة مثنى مثنى", m: "AB = A'B', BC = B'C', CA = C'A'" },
+      { tag: 'SAS', tri: fitPts(triFromSAS(5, 7, 50), box).pts, o: { sides: [null, '5', '7'], sideCol: SIDE_C, arcs: [true, false, false], arcCol: ANG_C, angs: ['50°', null, null] }, fr: "<b class='c1'>2 côtés</b> égaux et <b class='c2'>l'angle compris</b> entre ces côtés", ar: "<b class='c1'>ضلعان</b> متقايسان و<b class='c2'>الزاوية المحصورة</b> بينهما", m: "AB = A'B', AC = A'C', ∠BAC = ∠B'A'C'" },
+      { tag: 'ASA', tri: fitPts(triFromASA(50, 60, 7), box).pts, o: { sides: [null, null, '7'], sideCol: SIDE_C, arcs: [true, true, false], arcCol: ANG_C, angs: ['50°', '60°', null] }, fr: "<b class='c2'>2 angles</b> égaux et <b class='c1'>le côté compris</b> entre ces angles", ar: "<b class='c2'>زاويتان</b> متقاستان و<b class='c1'>الضلع المحصور</b> بينهما", m: "∠BAC = ∠B'A'C', ∠ABC = ∠A'B'C', AB = A'B'" }
+    ];
+    el.innerHTML = `<div class="grid sm:grid-cols-3 gap-3">` + cards.map(c => `<div class="crit"><div class="crit-tag">${c.tag}</div><svg viewBox="0 0 260 180" class="fig">${triSVG(c.tri, c.o)}</svg><p>${L(c)}</p><p class="crit-m">${M(c.m)}</p></div>`).join('') + `</div>`;
+  },
+  trap(el) {
+    const [p1, p2] = triFromSSA(4, 6, 30), a1 = triSides(p1)[0], a2 = triSides(p2)[0];
+    const o = { sides: [fmt(a1), '4', '6'], sideCol: SIDE_C, arcs: [false, true, false], arcCol: ANG_C, angs: [null, '30°', null] };
+    el.innerHTML = pairSVG(p1, p2, { ...BLUE, names: ABC, ...o }, { ...ORANGE, names: ABC2, ...o, sides: [fmt(a2), '4', '6'] });
+  },
+  sim(el) {
+    const st = FIG.sim, base = [[240, 250], [330, 250], [280, 180]], O = [200, 270];
+    el.innerHTML = `<svg viewBox="0 0 600 330" class="fig"><g id="simDyn"></g></svg>
+      <div class="slider-row"><b>k</b><input type="range" id="simK" min="0.5" max="2.5" step="0.1" value="${st.k}"><output id="simOut" class="w-12 text-center">${fmt(st.k)}</output></div>`;
+    const draw = () => {
+      const img = scalePts(base, st.k, O); let g = '';
+      for (let i = 0; i < 3; i++) { const e = st.k >= 1 ? img[i] : base[i]; g += `<line x1="${O[0]}" y1="${O[1]}" x2="${f1(e[0])}" y2="${f1(e[1])}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>`; }
+      g += triSVG(base, { ...BLUE, names: ABC, sw: 3.5 }) + triSVG(img, { ...ORANGE, names: ABC2, sw: 3.5 });
+      g += `<circle cx="${O[0]}" cy="${O[1]}" r="6" fill="#0f172a"/><text class="lbl" x="${O[0] - 16}" y="${O[1] + 14}" font-size="18" fill="#0f172a">O</text>`;
+      $('#simDyn').innerHTML = g;
+    };
+    draw();
+    $('#simK').addEventListener('input', e => { st.k = +e.target.value; $('#simOut').textContent = fmt(st.k); draw(); });
+  },
+  simprops(el) {
+    const p1 = triFromSides(3, 4, 5), p2 = scalePts(p1, 2, [2.5, 0]);
+    const o = { sides: ['3', '4', '5'], sideCol: SIDE_C, arcs: [true, true, true], arcCol: ANG_C, angs: ['37°', '53°', null] };
+    el.innerHTML = pairSVG(p1, p2, { ...BLUE, names: ABC, ...o }, { ...ORANGE, names: ABC2, ...o, sides: ['6', '8', '10'] }) +
+      `<div class="flex flex-wrap justify-center gap-2 mt-2" dir="ltr">` +
+      [[6, 3, "A'B'/AB"], [8, 4, "B'C'/BC"], [10, 5, "C'A'/CA"]].map(r => `<span class="pill"><b class="text-rose-600">${r[2]}</b> = ${r[0]}/${r[1]} = <b>2</b></span>`).join('') +
+      `<span class="pill pill-indigo">k = 2</span></div>`;
+  },
+  simcrit(el) {
+    const box = [34, 30, 192, 120];
+    const cards = [
+      { tag: 'AA', tri: fitPts(triFromASA(50, 60, 7), box).pts, o: { arcs: [true, true, false], arcCol: ANG_C, angs: ['50°', '60°', null] }, fr: "<b class='c2'>2 angles</b> égaux (le 3<sup>e</sup> aussi)", ar: "<b class='c2'>زاويتان</b> متقاستان (والثالثة كذلك)", m: "∠A = ∠A', ∠B = ∠B'" },
+      { tag: 'SSS', tri: fitPts(triFromSides(3, 4, 5), box).pts, o: { sides: ['3', '4', '5'], sideCol: SIDE_C }, fr: "<b class='c1'>3 côtés</b> proportionnels", ar: "<b class='c1'>3 أضلاع</b> متناسبة", m: "A'B'/AB = B'C'/BC = C'A'/CA" },
+      { tag: 'SAS', tri: fitPts(triFromSAS(4, 6, 60), box).pts, o: { sides: [null, '4', '6'], sideCol: SIDE_C, arcs: [true, false, false], arcCol: ANG_C, angs: ['60°', null, null] }, fr: "<b class='c1'>2 côtés</b> proportionnels et <b class='c2'>l'angle compris</b> égal", ar: "<b class='c1'>ضلعان</b> متناسبان و<b class='c2'>الزاوية المحصورة</b> متقايسة", m: "A'B'/AB = A'C'/AC, ∠A = ∠A'" }
+    ];
+    el.innerHTML = `<div class="grid sm:grid-cols-3 gap-3">` + cards.map(c => `<div class="crit"><div class="crit-tag">${c.tag}</div><svg viewBox="0 0 260 180" class="fig">${triSVG(c.tri, c.o)}</svg><p>${L(c)}</p><p class="crit-m">${M(c.m)}</p></div>`).join('') + `</div>`;
+  },
+  k(el) {
+    const st = FIG.k;
+    el.innerHTML = `<svg viewBox="0 0 600 300" class="fig"><g id="kDyn"></g></svg>
+      <div class="slider-row"><b>k</b><input type="range" id="kS" min="0.4" max="2.4" step="0.1" value="${st.k}"><output id="kOut" class="w-12 text-center">${fmt(st.k)}</output></div>
+      <div id="kCase" class="text-center font-black text-lg mt-1"></div>`;
+    const draw = () => {
+      const p1 = triFromSides(3, 4, 5), p2 = scalePts(p1, st.k, [2.5, 0]);
+      $('#kDyn').innerHTML = triSVG(placePts(p1, 135, 150, 17), { ...BLUE, names: ABC, sides: ['3', '4', '5'], sideCol: SIDE_C }) +
+        triSVG(placePts(p2, 420, 150, 17), { ...ORANGE, names: ABC2, sides: [3, 4, 5].map(v => fmt(v * st.k)), sideCol: SIDE_C });
+      const c = $('#kCase');
+      if (Math.abs(st.k - 1) < 1e-6) { c.textContent = t('k1'); c.className = 'text-center font-black text-lg mt-1 text-indigo-600'; }
+      else if (st.k > 1) { c.textContent = 'k = ' + fmt(st.k) + ' → ' + t('agrandissement'); c.className = 'text-center font-black text-lg mt-1 text-rose-600'; }
+      else { c.textContent = 'k = ' + fmt(st.k) + ' → ' + t('reduction'); c.className = 'text-center font-black text-lg mt-1 text-emerald-600'; }
+    };
+    draw();
+    $('#kS').addEventListener('input', e => { st.k = +e.target.value; $('#kOut').textContent = fmt(st.k); draw(); });
+  },
+  example(el) {
+    const st = FIG.ex, p1 = triFromSides(3, 4, 5), p2 = scalePts(p1, 2, [2.5, 0]);
+    el.innerHTML = pairSVG(p1, p2, { ...BLUE, names: ABC, sides: ['3', '4', '5'] }, { ...ORANGE, names: ABC2, sides: ['?', '8', '10'] }) +
+      `<div class="text-center mt-2"><button class="btn btn-amber" id="exB" type="button">${st.show ? t('hideSol') : t('showSol')}</button></div>` +
+      (st.show ? `<div class="fb fb-ok mt-2 text-center" dir="ltr">k = A'B'/AB = 6/3 = 2<br>B'C' = BC × k = 4 × 2 = <b>8 cm</b></div>` : '');
+    $('#exB').addEventListener('click', () => { st.show = !st.show; Sfx.click(); FIGS.example(el); });
+  },
+  table(el) {
+    const rows = [
+      ['', { fr: 'Isométriques', ar: 'متقايسة' }, { fr: 'Semblables', ar: 'متشابهة' }],
+      [{ fr: 'Forme', ar: 'الشكل' }, { fr: 'même', ar: 'نفسه' }, { fr: 'même', ar: 'نفسه' }],
+      [{ fr: 'Taille', ar: 'الحجم' }, { fr: 'même', ar: 'نفسه' }, { fr: 'peut être différente', ar: 'قد يختلف' }],
+      [{ fr: 'Côtés', ar: 'الأضلاع' }, { fr: 'égaux', ar: 'متقايسة' }, { fr: 'proportionnels', ar: 'متناسبة' }],
+      [{ fr: 'Angles', ar: 'الزوايا' }, { fr: 'égaux', ar: 'متقايسة' }, { fr: 'égaux', ar: 'متقايسة' }],
+      [{ fr: 'Critères', ar: 'المعايير' }, 'SSS, SAS, ASA', 'AA, SSS, SAS'],
+      [{ fr: 'Rapport k', ar: 'النسبة k' }, 'k = 1', 'k > 0']
+    ];
+    el.innerHTML = `<table class="cmp"><tbody>` + rows.map((r, i) => `<tr>` + r.map((c, j) => { const tag = i === 0 ? 'th' : 'td'; return `<${tag}>${typeof c === 'string' ? (c ? M(c) : '') : L(c)}</${tag}>`; }).join('') + `</tr>`).join('') + `</tbody></table>`;
+  },
+  sortdemo(el) {
+    const a = triFromSides(3, 4, 5), b = rotPts(reflPts(a, [2.5, 0]), 180, [2.5, 0]), c = scalePts(a, 1.5, [2.5, 0]), d = triFromSides(4, 5, 6);
+    const items = [
+      { fig: miniPair(a, b, ['3', '4', '5'], ['3', '4', '5']), fr: 'Isométriques', ar: 'متقايسان', d: { fr: '3 côtés égaux', ar: '3 أضلاع متقايسة' } },
+      { fig: miniPair(a, c, ['3', '4', '5'], ['4,5', '6', '7,5']), fr: 'Semblables', ar: 'متشابهان', d: { fr: 'côtés proportionnels (k = 1,5)', ar: 'أضلاع متناسبة (k = 1,5)' } },
+      { fig: miniPair(a, d, ['3', '4', '5'], ['4', '5', '6']), fr: "Ni l'un ni l'autre", ar: 'لا هذا ولا ذاك', d: { fr: 'côtés ni égaux ni proportionnels', ar: 'أضلاع غير متقايسة ولا متناسبة' } }
+    ];
+    el.innerHTML = `<div class="grid sm:grid-cols-3 gap-3">` + items.map(x => `<div class="crit"><svg viewBox="0 0 260 150" class="fig">${x.fig}</svg><p class="font-black">${L(x)}</p><p class="text-xs text-slate-500 mt-1">${L(x.d)}</p></div>`).join('') + `</div>`;
+  },
+  boss(el) { el.innerHTML = `<div class="flex flex-col items-center"><div class="w-40">${bossSVG()}</div><p class="font-black text-violet-700 mt-1">${t('bossName')}</p></div>`; }
+};
+
+function bossSVG() {
+  return `<svg viewBox="0 0 200 150" class="w-full h-auto"><polygon points="100,14 184,140 16,140" fill="#7c3aed" stroke="#4c1d95" stroke-width="6" stroke-linejoin="round"/>
+    <polygon points="100,14 78,44 100,34 122,44" fill="#fbbf24" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="78" cy="92" r="11" fill="#fff"/><circle cx="122" cy="92" r="11" fill="#fff"/>
+    <circle cx="81" cy="94" r="5" fill="#1e1b4b"/><circle cx="119" cy="94" r="5" fill="#1e1b4b"/>
+    <path d="M66 78 L90 84 M134 78 L110 84" stroke="#4c1d95" stroke-width="4" stroke-linecap="round"/>
+    <path d="M80 120 Q100 108 120 120" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+}
+
+/* ================= Questions ================= */
+const ISO = [[3, 4, 5], [5, 5, 6], [5, 5, 8], [4, 6, 8], [5, 7, 9], [6, 7, 9], [4, 4, 6], [7, 8, 9], [3, 5, 7], [5, 6, 8], [5, 12, 13], [2, 3, 4], [4, 5, 6], [7, 7, 7], [3, 6, 8], [8, 9, 10], [4, 7, 9], [6, 6, 9], [10, 11, 12], [6, 8, 10], [9, 10, 11]];
+const SIMK = [1.5, 2, 2.5, .5, 3, .6, 1.2, .4, 2.4, .8];
+const NONE_PAIRS = [[[3, 4, 5], [4, 5, 6]], [[5, 5, 6], [5, 5, 8]], [[6, 8, 10], [6, 7, 9]], [[3, 5, 7], [4, 6, 8]], [[5, 12, 13], [7, 8, 9]], [[2, 3, 4], [4, 5, 6]], [[7, 7, 7], [5, 5, 8]], [[6, 6, 9], [4, 5, 6]], [[5, 7, 9], [5, 6, 8]], [[4, 4, 6], [4, 6, 8]]];
+
+function finishQ(q) { q.options = shuffle(q.options); q.answer = q.options.findIndex(o => o.correct); return q; }
+function mcqNums(correct, cands, n) {
+  n = n || 4; const out = [correct], seen = new Set([Math.round(correct * 10)]);
+  for (const v of shuffle(cands)) { const r = Math.round(v * 10); if (!seen.has(r) && v > 0) { seen.add(r); out.push(v); if (out.length >= n) break; } }
+  return shuffle(out);
+}
+function twist(p, cx) { let q = rotPts(p, pick([0, 30, 60, 90, 120, 150, 180, -40, -75]), [cx, 0]); if (Math.random() < .5) q = reflPts(q, [cx, 0]); return q; }
+function figIso() { const [a, b, c] = pick(ISO), p1 = triFromSides(a, b, c), s = [fmt(a), fmt(b), fmt(c)]; return { p1, p2: twist(p1, c / 2), s1: s, s2: s }; }
+function figSim() { const [a, b, c] = pick(ISO), k = pick(SIMK), p1 = triFromSides(a, b, c); let p2 = scalePts(p1, k, [c / 2, 0]); p2 = rotPts(p2, pick([0, 30, 60, 90, 120, 180, -60]), [c / 2, 0]); if (Math.random() < .4) p2 = reflPts(p2, [c / 2, 0]); return { p1, p2, s1: [a, b, c].map(fmt), s2: [a * k, b * k, c * k].map(fmt), k }; }
+function figNone() { const pr = pick(NONE_PAIRS), f = Math.random() < .5, t1 = f ? pr[0] : pr[1], t2 = f ? pr[1] : pr[0]; return { p1: triFromSides(...t1), p2: twist(triFromSides(...t2), t2[2] / 2), s1: t1.map(fmt), s2: t2.map(fmt) }; }
+
+function qClassify(kind) {
+  kind = kind || pick(['iso', 'sim', 'none']);
+  let f, ans, expl;
+  if (kind === 'iso') { f = figIso(); ans = 0; expl = { fr: "Les trois côtés sont égaux deux à deux : les triangles sont <b>isométriques</b>.", ar: "الأضلاع الثلاثة متقايسة مثنى مثنى: المثلثان <b>متقايسان</b>." }; }
+  else if (kind === 'sim') { f = figSim(); ans = 1; expl = { fr: `Les côtés correspondants sont proportionnels (${M('k = ' + fmt(f.k))}) : les triangles sont <b>semblables</b>, mais pas isométriques.`, ar: `الأضلاع المتناظرة متناسبة (${M('k = ' + fmt(f.k))}): المثلثان <b>متشابهان</b> لكن غير متقايسين.` }; }
+  else { f = figNone(); ans = 2; expl = { fr: "Les côtés correspondants ne sont ni égaux ni proportionnels : les triangles ne sont <b>ni isométriques ni semblables</b>.", ar: "الأضلاع المتناظرة ليست متقايسة ولا متناسبة: المثلثان <b>ليسا متقايسين ولا متشابهين</b>." }; }
+  return { kind: 'classify', prompt: { fr: "Ces deux triangles sont-ils isométriques, semblables (mais non isométriques) ou ni l'un ni l'autre ?", ar: "هل هذان المثلثان متقايسان، متشابهان (لكن غير متقايسين) أم لا هذا ولا ذاك؟" },
+    svg: pairSVG(f.p1, f.p2, { ...BLUE, names: ABC, sides: f.s1 }, { ...ORANGE, names: ABC2, sides: f.s2 }),
+    options: [{ label: { fr: "Isométriques", ar: "متقايسان" } }, { label: { fr: "Semblables", ar: "متشابهان" } }, { label: { fr: "Ni l'un ni l'autre", ar: "لا هذا ولا ذاك" } }], answer: ans, explain: expl };
+}
+
+function qCritIso(type) {
+  type = type || pick(['SSS', 'SAS', 'ASA', 'SSS', 'SAS', 'ASA', 'SSA', 'AAA']);
+  const defs = [{ key: 'SSS', fr: "3 côtés égaux (SSS)", ar: "3 أضلاع متقايسة (SSS)" }, { key: 'SAS', fr: "2 côtés égaux et l'angle compris (SAS)", ar: "ضلعان متقايسان والزاوية المحصورة (SAS)" }, { key: 'ASA', fr: "2 angles égaux et le côté compris (ASA)", ar: "زاويتان متقاستان والضلع المحصور (ASA)" }, { key: 'NO', fr: "Aucun critère ne permet de le prouver", ar: "لا يسمح أي معيار بإثبات ذلك" }];
+  let fig, expl;
+  if (type === 'SSS') {
+    const [a, b, c] = pick(ISO), p1 = triFromSides(a, b, c), s = [fmt(a), fmt(b), fmt(c)], o = { sides: s, sideCol: SIDE_C };
+    fig = pairSVG(p1, twist(p1, c / 2), { ...BLUE, names: ABC, ...o }, { ...ORANGE, names: ABC2, ...o });
+    expl = { fr: "Les trois côtés sont égaux deux à deux : critère <b>SSS</b>.", ar: "الأضلاع الثلاثة متقايسة مثنى مثنى: معيار <b>SSS</b>." };
+  } else if (type === 'SAS') {
+    const [b, c, ang] = pick([[5, 7, 40], [4, 6, 60], [6, 8, 45], [3, 5, 90], [7, 6, 50], [4, 5, 75], [8, 5, 30]]), p1 = triFromSAS(b, c, ang), o = { sides: [null, fmt(b), fmt(c)], sideCol: SIDE_C, arcs: [true, false, false], arcCol: ANG_C, angs: [ang + '°', null, null] };
+    fig = pairSVG(p1, twist(p1, c / 2), { ...BLUE, names: ABC, ...o }, { ...ORANGE, names: ABC2, ...o });
+    expl = { fr: "Deux côtés égaux et l'angle <b>compris entre ces côtés</b> égal : critère <b>SAS</b>.", ar: "ضلعان متقايسان والزاوية <b>المحصورة بينهما</b> متقايسة: معيار <b>SAS</b>." };
+  } else if (type === 'ASA') {
+    const [A, B, c] = pick([[50, 60, 6], [40, 70, 8], [45, 45, 7], [35, 55, 5], [60, 60, 6], [30, 60, 7], [55, 35, 9]]), p1 = triFromASA(A, B, c), o = { sides: [null, null, fmt(c)], sideCol: SIDE_C, arcs: [true, true, false], arcCol: ANG_C, angs: [A + '°', B + '°', null] };
+    fig = pairSVG(p1, twist(p1, c / 2), { ...BLUE, names: ABC, ...o }, { ...ORANGE, names: ABC2, ...o });
+    expl = { fr: "Deux angles égaux et le côté <b>compris entre ces angles</b> égal : critère <b>ASA</b>.", ar: "زاويتان متقاستان والضلع <b>المحصور بينهما</b> متقايس: معيار <b>ASA</b>." };
+  } else if (type === 'SSA') {
+    const [p1, p2] = triFromSSA(4, 6, 30), o = { sides: [null, '4', '6'], arcs: [false, true, false], arcCol: ANG_C, angs: [null, '30°', null] };
+    fig = pairSVG(p1, p2, { ...BLUE, names: ABC, ...o }, { ...ORANGE, names: ABC2, ...o });
+    expl = { fr: "L'angle de 30° n'est <b>pas compris</b> entre les côtés 4 et 6 : deux triangles différents peuvent vérifier ces conditions (le troisième côté mesure 7,8 cm ou 2,6 cm).", ar: "الزاوية 30° <b>ليست محصورة</b> بين الضلعين 4 و6: يمكن لمثلثين مختلفين أن يحققا هذه الشروط (الضلع الثالث 7,8 سم أو 2,6 سم)." };
+  } else {
+    const p1 = triFromASA(50, 60, 7), p2 = scalePts(p1, 1.5, [3.5, 0]), o = { arcs: [true, true, true], arcCol: ANG_C, angs: ['50°', '60°', '70°'] };
+    fig = pairSVG(p1, p2, { ...BLUE, names: ABC, ...o }, { ...ORANGE, names: ABC2, ...o });
+    expl = { fr: "Trois angles égaux ne suffisent pas pour être isométriques : les triangles sont seulement <b>semblables</b> (ici k = 1,5).", ar: "ثلاث زوايا متقايسة لا تكفي للتقايس: المثلثان <b>متشابهان</b> فقط (هنا k = 1,5)." };
+  }
+  return finishQ({ kind: 'mcq', prompt: { fr: "Quel critère permet de prouver que ces deux triangles sont <b>isométriques</b> ?", ar: "أي معيار يسمح بإثبات أن هذين المثلثين <b>متقايسان</b>؟" }, svg: fig,
+    options: defs.map(d => ({ label: { fr: d.fr, ar: d.ar }, correct: d.key === type })), explain: expl });
+}
+
+function qCritSim(type) {
+  type = type || pick(['AA', 'SSS', 'SAS', 'AA', 'SSS', 'SAS', 'SSA', 'SSS2']);
+  const defs = [{ key: 'AA', fr: "2 angles égaux (AA)", ar: "زاويتان متقاستان (AA)" }, { key: 'SSS', fr: "3 côtés proportionnels (SSS)", ar: "3 أضلاع متناسبة (SSS)" }, { key: 'SAS', fr: "2 côtés proportionnels et l'angle compris (SAS)", ar: "ضلعان متناسبان والزاوية المحصورة (SAS)" }, { key: 'NO', fr: "Aucun critère ne permet de le prouver", ar: "لا يسمح أي معيار بإثبات ذلك" }];
+  let fig, expl;
+  if (type === 'AA') {
+    const [A, B] = pick([[50, 60], [40, 70], [35, 55], [45, 45], [60, 60], [30, 60], [55, 35]]), k = pick(SIMK), p1 = triFromASA(A, B, 7), p2 = scalePts(p1, k, [3.5, 0]), o = { arcs: [true, true, false], arcCol: ANG_C, angs: [A + '°', B + '°', null] };
+    fig = pairSVG(p1, p2, { ...BLUE, names: ABC, ...o }, { ...ORANGE, names: ABC2, ...o });
+    expl = { fr: "Deux angles sont égaux, donc le troisième aussi (la somme des angles vaut 180°) : critère <b>AA</b>.", ar: "زاويتان متقاستان، إذن الثالثة كذلك (مجموع زوايا المثلث 180°): معيار <b>AA</b>." };
+  } else if (type === 'SSS') {
+    const [a, b, c] = pick(ISO), k = pick(SIMK), p1 = triFromSides(a, b, c), p2 = scalePts(p1, k, [c / 2, 0]);
+    fig = pairSVG(p1, p2, { ...BLUE, names: ABC, sides: [a, b, c].map(fmt), sideCol: SIDE_C }, { ...ORANGE, names: ABC2, sides: [a * k, b * k, c * k].map(fmt), sideCol: SIDE_C });
+    expl = { fr: `Les trois rapports sont égaux (${M('k = ' + fmt(k))}) : critère <b>SSS</b>.`, ar: `النسب الثلاث متقايسة (${M('k = ' + fmt(k))}): معيار <b>SSS</b>.` };
+  } else if (type === 'SAS') {
+    const [b, c, ang] = pick([[4, 6, 60], [5, 7, 40], [3, 5, 90], [6, 8, 45], [4, 5, 75]]), k = pick(SIMK), p1 = triFromSAS(b, c, ang), p2 = scalePts(p1, k, [c / 2, 0]);
+    fig = pairSVG(p1, p2, { ...BLUE, names: ABC, sides: [null, fmt(b), fmt(c)], sideCol: SIDE_C, arcs: [true, false, false], arcCol: ANG_C, angs: [ang + '°', null, null] }, { ...ORANGE, names: ABC2, sides: [null, fmt(b * k), fmt(c * k)], sideCol: SIDE_C, arcs: [true, false, false], arcCol: ANG_C, angs: [ang + '°', null, null] });
+    expl = { fr: "Deux côtés proportionnels et l'angle <b>compris</b> entre ces côtés égal : critère <b>SAS</b>.", ar: "ضلعان متناسبان والزاوية <b>المحصورة</b> بينهما متقايسة: معيار <b>SAS</b>." };
+  } else if (type === 'SSA') {
+    const ss = triFromSSA(4, 6, 30), p1 = ss[0], p2 = scalePts(ss[1], 1.5, [3, 0]);
+    fig = pairSVG(p1, p2, { ...BLUE, names: ABC, sides: [null, '4', '6'], sideCol: SIDE_C, arcs: [false, true, false], arcCol: ANG_C, angs: [null, '30°', null] }, { ...ORANGE, names: ABC2, sides: [null, '6', '9'], sideCol: SIDE_C, arcs: [false, true, false], arcCol: ANG_C, angs: [null, '30°', null] });
+    expl = { fr: "L'angle n'est <b>pas compris</b> entre les deux côtés proportionnels : 6/4 = 9/6 = 1,5, et pourtant les triangles ne sont pas semblables.", ar: "الزاوية <b>ليست محصورة</b> بين الضلعين المتناسبين: 6/4 = 9/6 = 1,5، ومع ذلك المثلثان غير متشابهين." };
+  } else {
+    const p1 = triFromSides(3, 4, 5), p2 = triFromSides(6, 8, 9);
+    fig = pairSVG(p1, p2, { ...BLUE, names: ABC, sides: ['3', '4', '5'], sideCol: SIDE_C }, { ...ORANGE, names: ABC2, sides: ['6', '8', '9'], sideCol: SIDE_C });
+    expl = { fr: "Deux rapports sont égaux (6/3 = 8/4 = 2) mais pas le troisième (9/5 = 1,8) : les triangles ne sont <b>pas semblables</b>.", ar: "نسبتان متقايسان (6/3 = 8/4 = 2) لكن الثالثة ليست كذلك (9/5 = 1,8): المثلثان <b>غير متشابهين</b>." };
+  }
+  return finishQ({ kind: 'mcq', prompt: { fr: "Quel critère permet de prouver que ces deux triangles sont <b>semblables</b> ?", ar: "أي معيار يسمح بإثبات أن هذين المثلثين <b>متشابهان</b>؟" }, svg: fig,
+    options: defs.map(d => ({ label: { fr: d.fr, ar: d.ar }, correct: d.key === type })), explain: expl });
+}
+
+function qMissingSide(numeric) {
+  const [a, b, c] = pick([[3, 4, 5], [4, 6, 8], [2, 3, 4], [5, 6, 8], [4, 5, 6], [3, 5, 7], [6, 8, 10], [3, 6, 8], [5, 7, 9]]);
+  const k = pick([1.5, 2, 2.5, .5, 3, 1.2, .6, 2.4]);
+  const base = [a, b, c], p1 = triFromSides(a, b, c), p2 = scalePts(p1, k, [c / 2, 0]);
+  const i = rndInt(0, 2); let j = rndInt(0, 2); if (j === i) j = (i + 1) % 3;
+  const findBase = Math.random() < .4;
+  const s1 = base.map(fmt), s2 = base.map(v => fmt(v * k));
+  const n1 = [['B', 'C'], ['C', 'A'], ['A', 'B']], n2 = [["B'", "C'"], ["C'", "A'"], ["A'", "B'"]];
+  let val, unknown, prompt, expl;
+  if (findBase) {
+    val = base[i]; s1[i] = '?'; unknown = n1[i].join('');
+    prompt = { fr: `Les triangles ${M('ABC')} et ${M("A'B'C'")} sont semblables. Quelle est la longueur ${M(unknown)} ?`, ar: `المثلثان ${M('ABC')} و${M("A'B'C'")} متشابهان. ما هو طول ${M(unknown)}؟` };
+    expl = { fr: `${M("k = " + n2[j].join('') + '/' + n1[j].join('') + ' = ' + s2[j] + '/' + s1[j] + ' = ' + fmt(k))}. Donc ${M(unknown + ' = ' + s2[i] + ' ÷ ' + fmt(k) + ' = ' + fmt(val) + ' cm')}.`, ar: `${M("k = " + n2[j].join('') + '/' + n1[j].join('') + ' = ' + s2[j] + '/' + s1[j] + ' = ' + fmt(k))}. إذن ${M(unknown + ' = ' + s2[i] + ' ÷ ' + fmt(k) + ' = ' + fmt(val) + ' cm')}.` };
+  } else {
+    val = base[i] * k; s2[i] = '?'; unknown = n2[i].join('');
+    prompt = { fr: `Les triangles ${M('ABC')} et ${M("A'B'C'")} sont semblables. Quelle est la longueur ${M(unknown)} ?`, ar: `المثلثان ${M('ABC')} و${M("A'B'C'")} متشابهان. ما هو طول ${M(unknown)}؟` };
+    expl = { fr: `${M("k = " + n2[j].join('') + '/' + n1[j].join('') + ' = ' + s2[j] + '/' + s1[j] + ' = ' + fmt(k))}. Donc ${M(unknown + ' = ' + s1[i] + ' × ' + fmt(k) + ' = ' + fmt(val) + ' cm')}.`, ar: `${M("k = " + n2[j].join('') + '/' + n1[j].join('') + ' = ' + s2[j] + '/' + s1[j] + ' = ' + fmt(k))}. إذن ${M(unknown + ' = ' + s1[i] + ' × ' + fmt(k) + ' = ' + fmt(val) + ' cm')}.` };
+  }
+  const svg = pairSVG(p1, p2, { ...BLUE, names: ABC, sides: s1 }, { ...ORANGE, names: ABC2, sides: s2 });
+  if (numeric) return { kind: 'num', prompt, svg, num: Math.round(val * 10) / 10, explain: expl };
+  const opts = mcqNums(Math.round(val * 10) / 10, [val / k, val * k, val + k, val - k, val + 1, val - 1, val + 2, val * 1.5, val / 1.5, base[j] * k]);
+  return finishQ({ kind: 'mcq', prompt, svg, options: opts.map(v => ({ label: fmt(v) + ' cm', correct: v === Math.round(val * 10) / 10 })), explain: expl });
+}
+
+function qScale() {
+  const [a, b, c] = pick([[3, 4, 5], [4, 6, 8], [2, 3, 4], [5, 6, 8], [4, 5, 6], [3, 5, 7], [3, 6, 8], [5, 5, 6], [5, 5, 8]]);
+  const k = pick([1.5, 2, 2.5, .5, 3, 1.2, .6, .4, 2.4, .8]), p1 = triFromSides(a, b, c), p2 = scalePts(p1, k, [c / 2, 0]);
+  const s1 = [a, b, c].map(fmt), s2 = [a * k, b * k, c * k].map(fmt);
+  const opts = mcqNums(k, [1 / k, k + .5, Math.abs(k - .5), k + 1, k * 2, k / 2, 3 - k]);
+  const ex = `${M("k = A'B'/AB = " + s2[2] + '/' + s1[2] + ' = ' + fmt(k))}`;
+  return finishQ({ kind: 'mcq', prompt: { fr: `Quel est le <b>rapport de similitude</b> ${M('k')} qui transforme ${M('ABC')} en ${M("A'B'C'")} ?`, ar: `ما هي <b>نسبة التشابه</b> ${M('k')} التي تحوّل ${M('ABC')} إلى ${M("A'B'C'")}؟` },
+    svg: pairSVG(p1, p2, { ...BLUE, names: ABC, sides: s1 }, { ...ORANGE, names: ABC2, sides: s2 }), options: opts.map(v => ({ label: M('k = ' + fmt(v)), correct: v === k })),
+    explain: { fr: ex + '.', ar: ex + '.' } });
+}
+
+function qAngle(iso) {
+  const [A, B, C] = pick([[50, 60, 70], [40, 65, 75], [35, 55, 90], [45, 45, 90], [30, 60, 90], [50, 50, 80], [25, 70, 85], [62, 48, 70], [38, 72, 70], [55, 35, 90]]);
+  const k = pick([1.5, 2, .5, 2.5, 1.2]), p1 = triFromASA(A, B, 7), p2 = scalePts(p1, k, [3.5, 0]);
+  const ask = rndInt(0, 2), vals = [A, B, C], img = [null, null, null];
+  if (ask === 0) img[1] = B + '°'; else img[0] = A + '°';
+  img[ask] = '?';
+  const nm = ["B'A'C'", "A'B'C'", "A'C'B'"][ask], val = vals[ask];
+  const opts = mcqNums(val, [A, B, C, 180 - val, 90, 100, 110, 45]);
+  const ex = `${M('∠A = ' + A + '°')}، ${M('∠B = ' + B + '°')}، ${M('∠C = 180° − ' + A + '° − ' + B + '° = ' + C + '°')}`;
+  const exFr = `${M('∠A = ' + A + '°')}, ${M('∠B = ' + B + '°')}, donc ${M('∠C = 180° − ' + A + '° − ' + B + '° = ' + C + '°')}`;
+  return finishQ({ kind: 'mcq', prompt: { fr: `Les triangles ${M('ABC')} et ${M("A'B'C'")} sont ${iso ? 'isométriques' : 'semblables'}. Quelle est la mesure de l'angle ${M('∠' + nm)} ?`, ar: `المثلثان ${M('ABC')} و${M("A'B'C'")} ${iso ? 'متقايسان' : 'متشابهان'}. ما قياس الزاوية ${M('∠' + nm)}؟` },
+    svg: pairSVG(p1, p2, { ...BLUE, names: ABC, angs: [A + '°', B + '°', null], arcs: [true, true, true] }, { ...ORANGE, names: ABC2, angs: img, arcs: [true, true, true] }),
+    options: opts.map(v => ({ label: v + '°', correct: v === val })), explain: { fr: "Les angles correspondants sont égaux. " + exFr + '.', ar: "الزوايا المتناظرة متقايسة. " + ex + '.' } });
+}
+
+const TFS = [
+  { tag: 'iso', ok: true, s: { fr: "Deux triangles isométriques sont aussi semblables.", ar: "المثلثان المتقايسان هما أيضًا متشابهان." }, e: { fr: "Vrai : ils ont la même forme et la même taille, donc k = 1.", ar: "صحيح: لهما نفس الشكل ونفس الحجم، إذن k = 1." } },
+  { tag: 'iso', ok: false, s: { fr: "Deux triangles équilatéraux sont toujours isométriques.", ar: "المثلثان المتقايسا الأضلاع دائمًا متقايسان." }, e: { fr: "Faux : ils sont toujours semblables, mais leurs côtés peuvent avoir des longueurs différentes.", ar: "خطأ: هما دائمًا متشابهان، لكن أضلاعهما قد تختلف في الطول." } },
+  { tag: 'sim', ok: true, s: { fr: "Si deux triangles ont deux angles égaux, alors ils sont semblables.", ar: "إذا كان لمثلثين زاويتان متقاستان، فإنهما متشابهان." }, e: { fr: "Vrai : c'est le critère AA. Le troisième angle est égal aussi.", ar: "صحيح: هذا هو معيار AA. الزاوية الثالثة متقايسة أيضًا." } },
+  { tag: 'sim', ok: false, s: { fr: "Deux triangles rectangles sont toujours semblables.", ar: "المثلثان القائمان الزاوية دائمًا متشابهان." }, e: { fr: "Faux : ils ont un angle droit, mais les autres angles peuvent être différents.", ar: "خطأ: لكل منهما زاوية قائمة، لكن الزاويتين الأخريين قد تختلفان." } },
+  { tag: 'sim', ok: true, s: { fr: "Deux triangles rectangles isocèles sont toujours semblables.", ar: "المثلثان القائمان الزاوية والمتساويا الساقين دائمًا متشابهان." }, e: { fr: "Vrai : leurs angles sont 45°, 45° et 90°.", ar: "صحيح: زواياهما 45°، 45° و90°." } },
+  { tag: 'sim', ok: true, s: { fr: "Si les côtés de deux triangles sont proportionnels, alors ils sont semblables.", ar: "إذا كانت أضلاع مثلثين متناسبة، فإنهما متشابهان." }, e: { fr: "Vrai : c'est le critère SSS de similitude.", ar: "صحيح: هذا هو معيار SSS للتشابه." } },
+  { tag: 'sim', ok: false, s: { fr: "Deux triangles qui ont un angle de 60° sont semblables.", ar: "المثلثان اللذان لهما زاوية 60° متشابهان." }, e: { fr: "Faux : un seul angle égal ne suffit pas.", ar: "خطأ: زاوية واحدة متقايسة لا تكفي." } },
+  { tag: 'iso', ok: false, s: { fr: "Dans deux triangles semblables, les côtés correspondants sont égaux.", ar: "في مثلثين متشابهين، الأضلاع المتناظرة متقايسة." }, e: { fr: "Faux : ils sont proportionnels. Ils sont égaux seulement si k = 1 (triangles isométriques).", ar: "خطأ: هي متناسبة. تكون متقايسة فقط إذا كان k = 1 (مثلثان متقايسان)." } },
+  { tag: 'iso', ok: true, s: { fr: "Dans deux triangles isométriques, les angles correspondants sont égaux.", ar: "في مثلثين متقايسين، الزوايا المتناظرة متقايسة." }, e: { fr: "Vrai : la superposition conserve les angles.", ar: "صحيح: الانطباق يحافظ على الزوايا." } },
+  { tag: 'sim', ok: true, s: { fr: "Si k = 0,5, alors le triangle image est une réduction du triangle initial.", ar: "إذا كان k = 0,5، فإن المثلث الصورة هو تصغير للمثلث الأصلي." }, e: { fr: "Vrai : 0 < k < 1, donc c'est une réduction.", ar: "صحيح: 0 < k < 1، إذن هو تصغير." } },
+  { tag: 'iso', ok: false, s: { fr: "Deux triangles qui ont trois angles égaux sont isométriques.", ar: "المثلثان اللذان لهما ثلاث زوايا متقايسة هما متقايسان." }, e: { fr: "Faux : ils sont semblables, mais pas forcément de même taille.", ar: "خطأ: هما متشابهان، لكن ليس بالضرورة بنفس الحجم." } },
+  { tag: 'both', ok: true, s: { fr: "Un triangle et son image par une symétrie axiale sont isométriques.", ar: "المثلث وصورته بانعكاس محوري متقايسان." }, e: { fr: "Vrai : la symétrie axiale conserve les longueurs et les angles.", ar: "صحيح: الانعكاس المحوري يحافظ على الأطوال والزوايا." } }
+];
+function qTF(tag) {
+  const all = TFS.map((x, i) => i), pool = all.filter(i => TFS[i].tag === tag && !(P && P.usedTf.includes(i)));
+  const idx = pool.length ? pick(pool) : pick(all);
+  if (P) P.usedTf.push(idx);
+  const q = TFS[idx];
+  return { kind: 'tf', prompt: q.s, svg: '', options: [{ label: { fr: 'Vrai', ar: 'صحيح' } }, { label: { fr: 'Faux', ar: 'خطأ' } }], answer: q.ok ? 0 : 1, explain: q.e };
+}
+
+const VOCAB = [
+  { q: { fr: "Deux triangles superposables sont appelés des triangles…", ar: "المثلثان القابلان للانطباق يسميان مثلثين…" }, o: [{ fr: "isométriques", ar: "متقايسين", ok: true }, { fr: "semblables", ar: "متشابهين" }, { fr: "rectangles", ar: "قائمين الزاوية" }, { fr: "équilatéraux", ar: "متقايسي الأضلاع" }], e: { fr: "Superposables = même forme et même taille : triangles <b>isométriques</b>.", ar: "قابلان للانطباق = نفس الشكل ونفس الحجم: مثلثان <b>متقايسان</b>." } },
+  { q: { fr: "Deux triangles qui ont la même forme mais des tailles différentes sont…", ar: "المثلثان اللذان لهما نفس الشكل ولكن بحجمين مختلفين هما…" }, o: [{ fr: "semblables", ar: "متشابهين", ok: true }, { fr: "isométriques", ar: "متقايسين" }, { fr: "rectangles", ar: "قائمين الزاوية" }, { fr: "quelconques", ar: "كيفما كانا" }], e: { fr: "Même forme, tailles différentes : triangles <b>semblables</b>.", ar: "نفس الشكل وحجمان مختلفان: مثلثان <b>متشابهان</b>." } },
+  { q: { fr: "Le rapport de similitude k = 1 correspond à deux triangles…", ar: "نسبة التشابه k = 1 توافق مثلثين…" }, o: [{ fr: "isométriques", ar: "متقايسين", ok: true }, { fr: "rectangles", ar: "قائمين الزاوية" }, { fr: "équilatéraux", ar: "متقايسي الأضلاع" }, { fr: "isocèles", ar: "متساويي الساقين" }], e: { fr: "Si k = 1, les côtés correspondants sont égaux : les triangles sont <b>isométriques</b>.", ar: "إذا كان k = 1، فإن الأضلاع المتناظرة متقايسة: المثلثان <b>متقايسان</b>." } },
+  { q: { fr: "Si le rapport de similitude k est supérieur à 1, il s'agit d'un…", ar: "إذا كانت نسبة التشابه k أكبر من 1، فإن الأمر يتعلق بـ…" }, o: [{ fr: "agrandissement", ar: "تكبير", ok: true }, { fr: "réduction", ar: "تصغير" }, { fr: "déplacement", ar: "إزاحة" }, { fr: "retournement", ar: "قلب" }], e: { fr: "k > 1 : l'image est plus grande, c'est un <b>agrandissement</b>.", ar: "k > 1: الصورة أكبر، إنه <b>تكبير</b>." } },
+  { q: { fr: "Si 0 < k < 1, il s'agit d'une…", ar: "إذا كان 0 < k < 1، فإن الأمر يتعلق بـ…" }, o: [{ fr: "réduction", ar: "تصغير", ok: true }, { fr: "agrandissement", ar: "تكبير" }, { fr: "translation", ar: "إزاحة" }, { fr: "symétrie", ar: "انعكاس" }], e: { fr: "0 < k < 1 : l'image est plus petite, c'est une <b>réduction</b>.", ar: "0 < k < 1: الصورة أصغر، إنه <b>تصغير</b>." } },
+  { q: { fr: "Dans deux triangles semblables, les angles correspondants sont…", ar: "في مثلثين متشابهين، الزوايا المتناظرة…" }, o: [{ fr: "égaux", ar: "متقايسة", ok: true }, { fr: "proportionnels", ar: "متناسبة" }, { fr: "différents", ar: "مختلفة" }, { fr: "complémentaires", ar: "متكاملة" }], e: { fr: "Dans deux triangles semblables, les angles correspondants sont <b>égaux</b> ; ce sont les côtés qui sont proportionnels.", ar: "في مثلثين متشابهين، الزوايا المتناظرة <b>متقايسة</b>؛ أما الأضلاع فهي المتناسبة." } },
+  { q: { fr: "Dans deux triangles isométriques, les côtés correspondants sont…", ar: "في مثلثين متقايسين، الأضلاع المتناظرة…" }, o: [{ fr: "égaux", ar: "متقايسة", ok: true }, { fr: "proportionnels", ar: "متناسبة" }, { fr: "parallèles", ar: "متوازية" }, { fr: "différents", ar: "مختلفة" }], e: { fr: "Isométriques = superposables : les côtés correspondants sont <b>égaux</b>.", ar: "متقايسان = قابلان للانطباق: الأضلاع المتناظرة <b>متقايسة</b>." } }
+];
+function qVocab(i) { const v = VOCAB[i]; return finishQ({ kind: 'mcq', prompt: v.q, svg: '', options: v.o.map(o => ({ label: { fr: o.fr, ar: o.ar }, correct: !!o.ok })), explain: v.e }); }
+
+function qVisual(kind) {
+  const [a, b, c] = pick(ISO), p1 = triFromSides(a, b, c), s1 = [a, b, c].map(fmt);
+  let cands, prompt, expl;
+  if (kind === 'sim') {
+    const k = pick([1.5, 2, 2.5, .5, .6, 1.2]);
+    const others = shuffle(ISO.filter(t => !sameShape(t[0], t[1], t[2], a, b, c))).slice(0, 2);
+    cands = [{ s: [a * k, b * k, c * k], ok: true }].concat(others.map(t => ({ s: t, ok: false })));
+    prompt = { fr: `Quel triangle est <b>semblable</b> au triangle ${M('ABC')} ?`, ar: `أي مثلث <b>يشبه</b> المثلث ${M('ABC')}؟` };
+    expl = { fr: `Le bon triangle a des côtés proportionnels à ceux de ${M('ABC')} : ${M('k = ' + fmt(k))}.`, ar: `المثلث الصحيح له أضلاع متناسبة مع أضلاع ${M('ABC')}: ${M('k = ' + fmt(k))}.` };
+  } else {
+    const k = pick([1.5, 2, .5]), other = pick(ISO.filter(t => !sameShape(t[0], t[1], t[2], a, b, c)));
+    cands = [{ s: [a, b, c], ok: true }, { s: [a * k, b * k, c * k], ok: false }, { s: other, ok: false }];
+    prompt = { fr: `Quel triangle est <b>isométrique</b> au triangle ${M('ABC')} ?`, ar: `أي مثلث <b>يقايس</b> المثلث ${M('ABC')}؟` };
+    expl = { fr: `Le bon triangle a exactement les mêmes longueurs de côtés que ${M('ABC')}.`, ar: `المثلث الصحيح له نفس أطوال أضلاع ${M('ABC')} تمامًا.` };
+  }
+  return finishQ({ kind: 'visual', prompt, svg: oneSVG(p1, { ...BLUE, names: ABC, sides: s1 }, 380, 220), options: shuffle(cands).map(cd => ({ svg: oneSVG(triFromSides(...cd.s), { ...ORANGE, sides: cd.s.map(fmt) }), correct: cd.ok })), explain: expl });
+}
+
+/* ================= Levels ================= */
+const LEVELS = [
+  { id: 'l1', title: { fr: "Île de l'Isométrie", ar: "جزيرة التقايس" }, desc: { fr: "Découvrir les triangles isométriques et leurs 3 critères.", ar: "اكتشف المثلثات المتقايسة ومعاييرها الثلاثة." },
+    steps: [{ type: 'lesson', id: 'l1' }, { type: 'superpose' }, { type: 'quiz', build: () => [qVocab(0), qClassify('iso'), qCritIso(pick(['SSS', 'SAS', 'ASA'])), qClassify('none'), qCritIso(pick(['SSS', 'SAS', 'ASA'])), qTF('iso')] }] },
+  { id: 'l2', title: { fr: "Île de la Similitude", ar: "جزيرة التشابه" }, desc: { fr: "Agrandir, réduire : les triangles semblables et le rapport k.", ar: "تكبير وتصغير: المثلثات المتشابهة ونسبة التشابه k." },
+    steps: [{ type: 'lesson', id: 'l2' }, { type: 'homothety' }, { type: 'quiz', build: () => [qVocab(1), qClassify('sim'), qCritSim(pick(['AA', 'SSS', 'SAS'])), qMissingSide(false), qScale(), qTF('sim')] }] },
+  { id: 'l3', title: { fr: "Le Pont des Critères", ar: "جسر المعايير" }, desc: { fr: "Trier vite : isométriques, semblables ou rien ?", ar: "صنّف بسرعة: متقايسة، متشابهة أم لا هذا ولا ذاك؟" },
+    steps: [{ type: 'lesson', id: 'l3' }, { type: 'quiz', sort: true, timed: 15, build: () => shuffle(['iso', 'iso', 'iso', 'sim', 'sim', 'sim', 'none', 'none']).map(k => qClassify(k)) },
+      { type: 'quiz', build: () => [qVisual('sim'), qCritIso(pick(['SSA', 'AAA'])), qCritSim(pick(['SSA', 'SSS2'])), qAngle(false), qMissingSide(false)] }] },
+  { id: 'l4', title: { fr: "Le Sommet", ar: "القمة" }, desc: { fr: "Affronter le Gardien dans un quiz final chronométré.", ar: "واجه الحارس في اختبار نهائي محدد بوقت." },
+    steps: [{ type: 'lesson', id: 'l4' }, { type: 'boss', build: () => shuffle([qClassify(), qCritIso(), qCritSim(), qMissingSide(true), qScale(), qAngle(false), qVisual('sim'), qTF('both'), qMissingSide(false), qCritSim()]) }] }
+];
+const ISLAND_ICONS = [
+  `<svg viewBox="0 0 64 64"><polygon points="8,52 44,52 22,14" fill="#c7d2fe" stroke="#4f46e5" stroke-width="3.5" stroke-linejoin="round"/><polygon points="20,52 56,52 34,14" fill="rgba(245,158,11,.35)" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="5 4"/></svg>`,
+  `<svg viewBox="0 0 64 64"><polygon points="8,54 56,54 30,8" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="19,54 43,54 30,32" fill="#c7d2fe" stroke="#4f46e5" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
+  `<svg viewBox="0 0 64 64"><polygon points="4,50 26,50 14,22" fill="#c7d2fe" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round"/><polygon points="24,50 46,50 38,30" fill="#fde68a" stroke="#d97706" stroke-width="3" stroke-linejoin="round"/><polygon points="40,50 62,50 52,16" fill="#bbf7d0" stroke="#059669" stroke-width="3" stroke-linejoin="round"/></svg>`,
+  `<svg viewBox="0 0 64 64"><polygon points="4,56 32,12 60,56" fill="#ddd6fe" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round"/><line x1="32" y1="12" x2="32" y2="2" stroke="#7c3aed" stroke-width="3"/><polygon points="32,2 46,6 32,10" fill="#f43f5e"/></svg>`
+];
+
+/* ================= Play engine ================= */
+function curStep() { return P && P.mode === 'level' ? P.level.steps[P.step] : null; }
+function enterStep() {
+  const st = curStep(); P.answered = null; P.timeLeft = null;
+  if (st.type === 'lesson') FIG.idx = 0;
+  else if (st.type === 'superpose') startSuperpose();
+  else if (st.type === 'homothety') startHomothety();
+  else { P.qList = st.build(); P.qIdx = 0; P.q = P.qList[0]; P.qNum = 1; if (st.type === 'boss') { P.bossHp = 10; } }
+}
+function startLevel(id) {
+  const lv = LEVELS.find(l => l.id === id);
+  P = { mode: 'level', level: lv, step: 0, score: 0, correct: 0, asked: 0, streak: 0, bestStreak: 0, mistakes: [], answered: null, qNum: 1, qList: null, qIdx: 0, q: null, hp: 3, bossHp: 10, usedTf: [], timeLeft: null, timeMax: 0, gain: 0, stars: 0 };
+  resetFig(); enterStep(); state.screen = 'play'; render();
+}
+function startPractice() {
+  P = { mode: 'practice', level: null, step: 0, score: 0, correct: 0, asked: 0, streak: 0, bestStreak: 0, mistakes: [], answered: null, qNum: 1, qList: null, qIdx: 0, q: null, hp: 3, bossHp: 0, usedTf: [], timeLeft: null, timeMax: 26, gain: 0, stars: 0 };
+  P.q = genPractice(); state.screen = 'play'; render();
+}
+function genPractice() {
+  const d = P.correct;
+  const pool = d < 2 ? ['classify', 'vocab', 'critIso', 'critSim', 'tf'] : d < 6 ? ['classify', 'critIso', 'critSim', 'scale', 'missing', 'angle', 'tf', 'visual'] : ['classify', 'critIso', 'critSim', 'scale', 'missingNum', 'angle', 'tf', 'visual'];
+  P.timeMax = Math.max(15, 26 - Math.floor(d / 2));
+  switch (pick(pool)) {
+    case 'classify': return qClassify();
+    case 'vocab': return qVocab(rndInt(0, VOCAB.length - 1));
+    case 'critIso': return qCritIso();
+    case 'critSim': return qCritSim();
+    case 'scale': return qScale();
+    case 'missing': return qMissingSide(false);
+    case 'missingNum': return qMissingSide(true);
+    case 'angle': return qAngle(false);
+    case 'tf': return qTF('both');
+    default: return qVisual(pick(['sim', 'iso']));
+  }
+}
+function nextStep() {
+  P.step++;
+  if (P.step >= P.level.steps.length) return finishLevel();
+  enterStep(); render();
+}
+function register(ok) {
+  const st = curStep(), hard = P.mode === 'practice' || (st && st.type === 'boss');
+  P.asked++;
+  if (ok) {
+    P.correct++; P.streak++; P.bestStreak = Math.max(P.bestStreak, P.streak);
+    const speed = hard && P.timeMax ? Math.round(P.timeLeft / P.timeMax * 50) : 0;
+    P.gain = 100 + Math.min(P.streak - 1, 5) * 20 + speed; P.score += P.gain;
+    if (st && st.type === 'boss') P.bossHp = Math.max(0, P.bossHp - 1);
+    Sfx.correct(); FX.burst(P.streak >= 3 ? 34 : 14);
+  } else {
+    P.streak = 0; P.gain = 0;
+    P.mistakes.push({ q: P.q, sel: P.answered.sel });
+    if (hard) P.hp = Math.max(0, P.hp - 1);
+    Sfx.wrong();
+  }
+}
+function answer(i) { if (P.answered) return; P.answered = { ok: i === P.q.answer, sel: i }; register(P.answered.ok); renderQuiz(); }
+function parseNum(v) { const s = String(v).replace(/\s/g, '').replace(',', '.').replace('٫', '.'); if (!s || !/^-?\d*\.?\d+$/.test(s)) return null; return parseFloat(s); }
+function submitNum() {
+  if (P.answered) return; const inp = $('#numIn'); if (!inp) return;
+  const v = parseNum(inp.value);
+  if (v == null) { inp.classList.add('bad'); Sfx.wrong(); return; }
+  P.answered = { ok: Math.abs(v - P.q.num) < .051, sel: inp.value.trim() }; register(P.answered.ok); renderQuiz();
+}
+function nextQ() {
+  P.answered = null; P.timeLeft = null;
+  if (P.mode === 'practice') { if (P.hp <= 0) return endPractice(); P.qNum++; P.q = genPractice(); return render(); }
+  const st = curStep();
+  if (st.type === 'boss') {
+    if (P.bossHp <= 0) return finishLevel();
+    if (P.hp <= 0) return failLevel();
+    P.qIdx++; if (P.qIdx >= P.qList.length) { P.qList = st.build(); P.qIdx = 0; }
+  } else { P.qIdx++; if (P.qIdx >= P.qList.length) return nextStep(); }
+  P.q = P.qList[P.qIdx]; P.qNum = P.qIdx + 1; render();
+}
+function finishLevel() {
+  const acc = P.asked ? P.correct / P.asked : 1;
+  P.stars = P.level.id === 'l4' ? P.hp : (acc >= .9 ? 3 : acc >= .65 ? 2 : acc >= .4 ? 1 : 0);
+  const rec = save.levels[P.level.id] || { done: false, stars: 0, best: 0 };
+  rec.done = true; rec.stars = Math.max(rec.stars, P.stars); rec.best = Math.max(rec.best, P.score);
+  save.levels[P.level.id] = rec; persist();
+  state.screen = 'result'; Sfx.win(); FX.burst(130); render();
+}
+function failLevel() { state.screen = 'over'; Sfx.lose(); render(); }
+function endPractice() {
+  P.newRecord = P.score > save.bestPractice;
+  if (P.newRecord) { save.bestPractice = P.score; persist(); }
+  state.screen = 'over'; Sfx.lose(); render();
+}
+
+function stepperHTML() {
+  if (!P || P.mode !== 'level') return '';
+  const steps = P.level.steps;
+  const labelOf = s => s.type === 'lesson' ? t('stepLesson') : (s.type === 'quiz' ? (s.sort ? t('stepSort') : t('stepQuiz')) : (s.type === 'boss' ? t('stepBoss') : t('stepMini')));
+  return `<div class="flex items-center justify-center gap-1.5 sm:gap-2 mb-3 flex-wrap">` + steps.map((s, i) => {
+    const cur = i === P.step, done = i < P.step;
+    return `<div class="step ${cur ? 'step-cur' : ''} ${done ? 'step-done' : ''}"><span class="step-n">${done ? '✓' : i + 1}</span><span>${labelOf(s)}</span></div>` + (i < steps.length - 1 ? `<span class="step-link"></span>` : '');
+  }).join('') + `</div>`;
+}
+
+/* ---------- Lesson screen ---------- */
+function renderLesson(id, idx) {
+  const Ls = LESSONS[id], s = Ls[idx], last = idx === Ls.length - 1;
+  main.innerHTML = `<div class="max-w-3xl mx-auto">${stepperHTML()}
+    <div class="card p-5 sm:p-7">
+      <div class="text-xs uppercase tracking-wider text-indigo-500 font-extrabold">${t('lessonOf', { i: idx + 1, n: Ls.length })}</div>
+      <h2 class="text-2xl sm:text-3xl font-black mt-1">${L(s.title)}</h2>
+      <div class="prose mt-3">${L(s.body)}</div>
+      <div id="fig" class="mt-4"></div>
+      <div class="flex justify-between gap-2 mt-6">
+        <button class="btn btn-ghost" id="lPrev" type="button">${t('prev')}</button>
+        <button class="btn btn-primary" id="lNext" type="button">${t('next')} ${arrow()}</button>
+      </div>
+    </div></div>`;
+  if (s.fig && FIGS[s.fig]) FIGS[s.fig]($('#fig'));
+  $('#lPrev').addEventListener('click', () => { Sfx.click(); if (idx === 0) { state.screen = 'map'; render(); } else { FIG.idx = idx - 1; render(); } });
+  $('#lNext').addEventListener('click', () => { Sfx.click(); if (last) nextStep(); else { FIG.idx = idx + 1; render(); } });
+}
+
+/* ---------- Minigame: superposition ---------- */
+const MG = { type: null, round: 0, total: 3, s: null };
+function xfPts(local, flip, rot, x, y) { const r = rot * D2R, cs = Math.cos(r), sn = Math.sin(r); return local.map(q => { const lx = flip ? -q[0] : q[0]; return [x + lx * cs - q[1] * sn, y + lx * sn + q[1] * cs]; }); }
+function startSuperpose() { MG.type = 'sup'; MG.round = 0; MG.total = 3; initSupRound(); }
+function initSupRound() {
+  const shapes = [[[-70, 50], [70, 50], [-25, -55]], [[-60, 45], [65, 45], [30, -50]], [[-75, 40], [55, 55], [-15, -45]]];
+  const local = centerPts(shapes[MG.round % shapes.length]);
+  const target = { x: 450, y: 225, rot: [0, 90, 150][MG.round], flip: [false, false, true][MG.round] };
+  const start = { x: 190, y: 215, rot: 0, flip: false };
+  MG.s = { local, target, p: { ...start }, start, done: false };
+}
+function supErr() { const s = MG.s, a = xfPts(s.local, s.p.flip, s.p.rot, s.p.x, s.p.y), b = xfPts(s.local, s.target.flip, s.target.rot, s.target.x, s.target.y); let m = 0; for (const q of b) m = Math.max(m, Math.min(...a.map(w => Math.hypot(w[0] - q[0], w[1] - q[1])))); return m; }
+function supUpdate() {
+  const s = MG.s, p = s.p, g = $('#supPlayer'); if (!g) return;
+  g.setAttribute('transform', `translate(${f1(p.x)} ${f1(p.y)}) rotate(${f1(p.rot)})`);
+  const R = 100, hx = p.x + R * Math.sin(p.rot * D2R), hy = p.y - R * Math.cos(p.rot * D2R);
+  $('#supHandle').setAttribute('transform', `translate(${f1(hx)} ${f1(hy)})`);
+  const ln = $('#supLine'); ln.setAttribute('x1', f1(p.x)); ln.setAttribute('y1', f1(p.y)); ln.setAttribute('x2', f1(hx)); ln.setAttribute('y2', f1(hy));
+  $('#supBar').style.width = (s.done ? 100 : clamp(Math.round(100 - (supErr() - 14) / 1.5), 0, 99)) + '%';
+}
+function supCheck() { if (!MG.s.done && supErr() < 14) supWin(); }
+function supWin() {
+  const s = MG.s, p = s.p, tg = s.target; s.done = true;
+  const dr = ((tg.rot - p.rot) % 360 + 540) % 360 - 180, x0 = p.x, y0 = p.y, r0 = p.rot;
+  Sfx.snap(); P.score += 50;
+  tween(260, e => { p.x = x0 + (tg.x - x0) * e; p.y = y0 + (tg.y - y0) * e; p.rot = r0 + dr * e; supUpdate(); }, () => {
+    const msg = $('#supMsg'); if (msg) msg.innerHTML = `<div class="fb fb-ok">✨ ${t('supOk')}</div>`;
+    const nx = $('#supNext'); if (nx) nx.classList.remove('hidden');
+    const hd = $('#supHandle'), ln = $('#supLine'); if (hd) hd.style.display = 'none'; if (ln) ln.style.display = 'none';
+    FX.burst(40);
+  });
+}
+function renderSuperpose() {
+  const s = MG.s, p = s.p;
+  main.innerHTML = `<div class="max-w-3xl mx-auto">${stepperHTML()}
+    <div class="card p-4 sm:p-6">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <h2 class="text-xl sm:text-2xl font-black">${t('supTitle')} <span class="text-indigo-500">${MG.round + 1}/${MG.total}</span></h2>
+        <div class="flex items-center gap-2"><span class="pill">${t('supR' + MG.round)}</span><span class="pill pill-indigo">⭐ ${P.score}</span></div>
+      </div>
+      <p class="mt-1 text-slate-600 font-semibold">${t('supHelp')}</p>
+      <div class="mt-3 rounded-2xl bg-slate-50 border-2 border-indigo-100 overflow-hidden">
+        <svg id="supSvg" viewBox="0 0 640 420" class="w-full block select-none" style="touch-action:none">
+          ${triSVG(xfPts(s.local, s.target.flip, s.target.rot, s.target.x, s.target.y), { fill: 'rgba(148,163,184,.14)', stroke: '#94a3b8', dash: true, sw: 3.5 })}
+          <g id="supPlayer" style="cursor:grab"><polygon id="supPoly" points="${polyPoints(s.local.map(q => [p.flip ? -q[0] : q[0], q[1]]))}" fill="rgba(79,70,229,.3)" stroke="#4f46e5" stroke-width="4" stroke-linejoin="round"/></g>
+          <line id="supLine" stroke="#a5b4fc" stroke-width="2.5" stroke-dasharray="4 4" style="${s.done ? 'display:none' : ''}"/>
+          <g id="supHandle" style="cursor:grab;${s.done ? 'display:none' : ''}"><circle r="16" fill="#fff" stroke="#4f46e5" stroke-width="4"/><text y="1" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#4f46e5" font-weight="900">↻</text></g>
+        </svg>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <button class="btn btn-ghost" id="supFlip" type="button" ${s.done ? 'disabled' : ''}>🪞 ${t('flip')}</button>
+        <button class="btn btn-ghost" id="supReset" type="button" ${s.done ? 'disabled' : ''}>↺ ${t('reset')}</button>
+        <div class="flex-1 min-w-[140px]">
+          <div class="text-xs font-extrabold text-slate-500 mb-1">${t('precision')}</div>
+          <div class="h-3 rounded-full bg-slate-200 overflow-hidden"><div id="supBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div id="supMsg" class="mt-3">${s.done ? `<div class="fb fb-ok">✨ ${t('supOk')}</div>` : ''}</div>
+      <div class="mt-4 flex justify-between">
+        <button class="btn btn-ghost" id="supHint" type="button">💡 ${t('hint')}</button>
+        <button class="btn btn-primary ${s.done ? '' : 'hidden'}" id="supNext" type="button">${t('next')} ${arrow()}</button>
+      </div>
+    </div></div>`;
+  const svg = $('#supSvg');
+  const setPoly = () => $('#supPoly').setAttribute('points', polyPoints(s.local.map(q => [p.flip ? -q[0] : q[0], q[1]])));
+  drag(svg, $('#supPlayer'), pt => { if (s.done) return; p.x = clamp(pt[0] - s.off[0], 90, 550); p.y = clamp(pt[1] - s.off[1], 115, 315); supUpdate(); supCheck(); }, null, pt => { s.off = [pt[0] - p.x, pt[1] - p.y]; });
+  drag(svg, $('#supHandle'), pt => { if (s.done) return; p.rot = s.r0 + (Math.atan2(pt[1] - p.y, pt[0] - p.x) / D2R - s.a0); supUpdate(); supCheck(); }, null, pt => { s.a0 = Math.atan2(pt[1] - p.y, pt[0] - p.x) / D2R; s.r0 = p.rot; });
+  $('#supFlip').addEventListener('click', () => { if (s.done) return; p.flip = !p.flip; Sfx.click(); setPoly(); supUpdate(); supCheck(); });
+  $('#supReset').addEventListener('click', () => { if (s.done) return; Object.assign(p, s.start); Sfx.click(); setPoly(); supUpdate(); });
+  $('#supHint').addEventListener('click', () => { Sfx.click(); $('#supMsg').innerHTML = `<div class="fb" style="background:#fffbeb;border:2px solid #fde68a;color:#92400e">💡 ${t('supHint' + MG.round)}</div>`; });
+  $('#supNext').addEventListener('click', () => { Sfx.click(); MG.round++; if (MG.round >= MG.total) nextStep(); else { initSupRound(); render(); } });
+  supUpdate();
+}
+
+/* ---------- Minigame: homothety ---------- */
+function startHomothety() { MG.type = 'hom'; MG.round = 0; MG.total = 3; initHomRound(); }
+function initHomRound() {
+  const cfg = [{ sides: [4, 5, 6], k: 1.5, b: [190, 235], t: [455, 200], s: [250, 330], sk: 1 }, { sides: [4, 6, 8], k: .5, b: [220, 200], t: [430, 270], s: [330, 300], sk: 1.5 }, { sides: [3, 4, 5], k: 2, b: [170, 280], t: [440, 215], s: [300, 300], sk: 1 }][MG.round];
+  const raw = triFromSides(...cfg.sides), sc = 62 / Math.max(...cfg.sides), local = centerPts(raw.map(p => [p[0] * sc, p[1] * sc]));
+  MG.s = { cfg, local, sides: cfg.sides, b0: cfg.b, target: { cx: cfg.t[0], cy: cfg.t[1], k: cfg.k }, p: { cx: cfg.s[0], cy: cfg.s[1], k: cfg.sk }, start: { cx: cfg.s[0], cy: cfg.s[1], k: cfg.sk }, done: false };
+}
+const homPts = (o) => MG.s.local.map(q => [o.cx + o.k * q[0], o.cy + o.k * q[1]]);
+function homErr() { const a = homPts(MG.s.p), b = homPts(MG.s.target); let m = 0; for (const q of b) m = Math.max(m, Math.min(...a.map(w => Math.hypot(w[0] - q[0], w[1] - q[1])))); return m; }
+function homWinMsg() { const k = MG.s.target.k; return `✨ ${M('k = ' + fmt(k))} : ${k > 1 ? t('agrandissement') : (k < 1 ? t('reduction') : t('k1'))}<br>${t('homOk')}`; }
+function homUpdate() {
+  const s = MG.s, p = s.p, g = $('#homDyn'); if (!g) return;
+  const pts = homPts(p), base = s.local.map(q => [s.b0[0] + q[0], s.b0[1] + q[1]]);
+  let h = '';
+  if (Math.abs(p.k - 1) > 1e-6) {
+    const O = [(p.k * s.b0[0] - p.cx) / (p.k - 1), (p.k * s.b0[1] - p.cy) / (p.k - 1)];
+    for (let i = 0; i < 3; i++) h += `<line x1="${f1(base[i][0])}" y1="${f1(base[i][1])}" x2="${f1(pts[i][0])}" y2="${f1(pts[i][1])}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>`;
+    if (O[0] > -50 && O[0] < 690 && O[1] > -50 && O[1] < 450) h += `<circle cx="${f1(O[0])}" cy="${f1(O[1])}" r="5" fill="#0f172a"/><text class="lbl" x="${f1(O[0] - 15)}" y="${f1(O[1] + 13)}" font-size="17" fill="#0f172a">O</text>`;
+  }
+  h += triSVG(pts, { ...ORANGE, names: ABC2, sides: s.sides.map(v => fmt(v * p.k)), sw: 3.5, txt: '#92400e' });
+  g.innerHTML = h;
+  $('#homGrab').setAttribute('points', polyPoints(pts));
+  const sl = $('#homK'); if (sl && +sl.value !== p.k) sl.value = p.k;
+  const out = $('#homOut'); if (out) out.textContent = fmt(p.k);
+  const info = $('#homInfo'); if (info) info.innerHTML = `AB = ${fmt(s.sides[2])} &nbsp;·&nbsp; A'B' = ${fmt(s.sides[2] * p.k)} &nbsp;·&nbsp; A'B'/AB = <b>${fmt(p.k)}</b>`;
+}
+function homCheck() { if (!MG.s.done && homErr() < 14) homWin(); }
+function homWin() {
+  const s = MG.s, p = s.p, tg = s.target; s.done = true;
+  const x0 = p.cx, y0 = p.cy, k0 = p.k; Sfx.snap(); P.score += 50;
+  tween(280, e => { p.cx = x0 + (tg.cx - x0) * e; p.cy = y0 + (tg.cy - y0) * e; p.k = k0 + (tg.k - k0) * e; homUpdate(); }, () => {
+    const msg = $('#homMsg'); if (msg) msg.innerHTML = `<div class="fb fb-ok">${homWinMsg()}</div>`;
+    const nx = $('#homNext'); if (nx) nx.classList.remove('hidden');
+    const sl = $('#homK'); if (sl) sl.disabled = true;
+    FX.burst(40);
+  });
+}
+function renderHomothety() {
+  const s = MG.s, p = s.p, basePts = s.local.map(q => [s.b0[0] + q[0], s.b0[1] + q[1]]);
+  main.innerHTML = `<div class="max-w-3xl mx-auto">${stepperHTML()}
+    <div class="card p-4 sm:p-6">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <h2 class="text-xl sm:text-2xl font-black">${t('homTitle')} <span class="text-indigo-500">${MG.round + 1}/${MG.total}</span></h2>
+        <span class="pill pill-indigo">⭐ ${P.score}</span>
+      </div>
+      <p class="mt-1 text-slate-600 font-semibold">${t('homHelp')}</p>
+      <div class="mt-3 rounded-2xl bg-slate-50 border-2 border-indigo-100 overflow-hidden">
+        <svg id="homSvg" viewBox="0 0 640 400" class="w-full block select-none" style="touch-action:none">
+          ${triSVG(basePts, { ...BLUE, names: ABC, sides: s.sides.map(fmt), sw: 3.5 })}
+          ${triSVG(homPts(s.target), { fill: 'rgba(148,163,184,.14)', stroke: '#94a3b8', dash: true, sw: 3.5 })}
+          <g id="homDyn" pointer-events="none"></g>
+          <polygon id="homGrab" fill="transparent" style="cursor:grab"/>
+        </svg>
+      </div>
+      <div class="slider-row mt-3"><b>k</b><input type="range" id="homK" min="0.5" max="2.5" step="0.05" value="${p.k}" ${s.done ? 'disabled' : ''}><output id="homOut" class="w-12 text-center">${fmt(p.k)}</output></div>
+      <div id="homInfo" class="mt-2 text-center text-sm font-extrabold text-slate-500" dir="ltr"></div>
+      <div id="homMsg" class="mt-3">${s.done ? `<div class="fb fb-ok">${homWinMsg()}</div>` : ''}</div>
+      <div class="mt-4 flex justify-between">
+        <button class="btn btn-ghost" id="homReset" type="button" ${s.done ? 'disabled' : ''}>↺ ${t('reset')}</button>
+        <button class="btn btn-primary ${s.done ? '' : 'hidden'}" id="homNext" type="button">${t('next')} ${arrow()}</button>
+      </div>
+    </div></div>`;
+  drag($('#homSvg'), $('#homGrab'), pt => { if (s.done) return; p.cx = clamp(pt[0] - s.off[0], 40, 600); p.cy = clamp(pt[1] - s.off[1], 40, 360); homUpdate(); homCheck(); }, null, pt => { s.off = [pt[0] - p.cx, pt[1] - p.cy]; });
+  $('#homK').addEventListener('input', e => { if (s.done) return; p.k = +e.target.value; homUpdate(); homCheck(); });
+  $('#homReset').addEventListener('click', () => { if (s.done) return; Object.assign(p, s.start); Sfx.click(); homUpdate(); });
+  $('#homNext').addEventListener('click', () => { Sfx.click(); MG.round++; if (MG.round >= MG.total) nextStep(); else { initHomRound(); render(); } });
+  homUpdate();
+}
+
+/* ---------- Quiz screen ---------- */
+function startQTimer(sec) {
+  if (P.timeLeft == null) P.timeLeft = sec;
+  P.timeMax = sec; P.lastTick = 99;
+  every(100, () => {
+    if (state.screen !== 'play' || P.answered) { clearTimers(); return; }
+    P.timeLeft = Math.max(0, P.timeLeft - .1);
+    const bar = $('#qTimer'); if (bar) bar.style.width = (P.timeLeft / sec * 100) + '%';
+    const nm = $('#qTime'); if (nm) nm.textContent = Math.ceil(P.timeLeft);
+    const s = Math.ceil(P.timeLeft);
+    if (s <= 5 && s !== P.lastTick && s > 0) { P.lastTick = s; Sfx.tick(); }
+    if (P.timeLeft <= 0) { clearTimers(); P.answered = { ok: false, sel: null, timeout: true }; register(false); renderQuiz(); }
+  });
+}
+function renderQuiz() {
+  clearTimers();
+  const q = P.q, st = curStep(), isBoss = !!(st && st.type === 'boss'), isPractice = P.mode === 'practice';
+  const sec = isBoss ? 25 : (isPractice ? P.timeMax : ((st && st.timed) || 0));
+  const total = (!isBoss && !isPractice && P.qList) ? P.qList.length : 0;
+  const hard = isBoss || isPractice;
+  let opts = '';
+  if (q.kind === 'num') {
+    opts = `<div class="flex items-center justify-center gap-2 mt-1"><input id="numIn" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${P.answered ? 'disabled' : ''} value="${P.answered && P.answered.sel != null ? esc(P.answered.sel) : ''}">
+      <button class="btn btn-primary" id="numOk" type="button" ${P.answered ? 'disabled' : ''}>${t('next') === 'متابعة' ? 'تحقق' : 'Valider'}</button></div>
+      <p class="text-center text-xs text-slate-400 font-bold mt-1">${t('numHint')}</p>`;
+  } else {
+    const cols = q.kind === 'visual' ? 'sm:grid-cols-3' : (q.options.length === 2 ? 'sm:grid-cols-2' : (q.options.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'));
+    opts = `<div class="grid grid-cols-1 ${cols} gap-2">` + q.options.map((o, i) => {
+      let cls = '';
+      if (P.answered) { if (i === q.answer) cls = 'ok'; else if (i === P.answered.sel) cls = 'bad'; }
+      return `<button class="opt ${cls}" data-i="${i}" type="button" ${P.answered ? 'disabled' : ''}><span class="key">${i + 1}</span><span class="flex-1">${o.svg ? o.svg : `<span>${L(o.label)}</span>`}</span></button>`;
+    }).join('') + `</div>`;
+  }
+  const fb = P.answered ? `<div class="fb ${P.answered.ok ? 'fb-ok' : 'fb-bad'} mt-3" role="status">
+      <div class="fb-title">${P.answered.ok ? '✓ ' + t('correct') + ' <span class="gainpop inline-block">+' + P.gain + '</span>' : '✗ ' + (P.answered.timeout ? t('timeout') : t('wrong'))}</div>
+      <div>${L(q.explain)}${q.kind === 'num' && !P.answered.ok ? `<br><b>${t('goodAnswer')} : ${M(fmt(q.num))}</b>` : ''}</div></div>
+      <div class="mt-3 flex justify-end"><button class="btn btn-primary" id="qNext" type="button">${t('next')} ${arrow()}</button></div>` : '';
+  main.innerHTML = `<div class="max-w-2xl mx-auto">${stepperHTML()}
+    ${isBoss ? `<div class="flex items-center gap-3 mb-3 p-2 rounded-2xl bg-violet-50 border-2 border-violet-200">
+      <div class="boss ${P.answered ? (P.answered.ok ? 'boss-hit' : 'boss-laugh') : ''}">${bossSVG()}</div>
+      <div class="flex-1"><div class="flex justify-between font-black text-sm text-violet-900"><span>${t('bossName')}</span><span dir="ltr">${P.bossHp} / 10</span></div>
+      <div class="h-4 rounded-full bg-violet-200 overflow-hidden mt-1"><div class="h-full bg-gradient-to-r from-rose-500 to-violet-600 transition-all duration-500" style="width:${P.bossHp * 10}%"></div></div></div></div>` : ''}
+    <div class="card p-4 sm:p-6">
+      <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
+        <div class="flex items-center gap-2">
+          <span class="pill">${t('question')} ${P.qNum}${total ? ' / ' + total : ''}</span>
+          ${P.streak > 1 ? `<span class="pill pill-amber">🔥 ${P.streak}</span>` : ''}
+        </div>
+        <div class="flex items-center gap-2">
+          ${sec ? `<span class="pill" dir="ltr">⏱ <span id="qTime">${Math.ceil(P.timeLeft == null ? sec : P.timeLeft)}</span></span>` : ''}
+          <span class="pill pill-indigo">⭐ ${P.score}</span>
+          ${hard ? `<span class="pill pill-rose">${'❤️'.repeat(P.hp)}${'🤍'.repeat(3 - P.hp)}</span>` : ''}
+        </div>
+      </div>
+      ${sec ? `<div class="h-2.5 rounded-full bg-slate-200 overflow-hidden mb-3"><div id="qTimer" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400" style="width:${P.timeLeft == null ? 100 : P.timeLeft / sec * 100}%"></div></div>` : ''}
+      <h2 class="text-lg sm:text-xl font-extrabold leading-snug">${L(q.prompt)}</h2>
+      ${q.svg ? `<div class="my-3 rounded-2xl bg-slate-50/80 border-2 border-indigo-50 p-1">${q.svg}</div>` : '<div class="h-3"></div>'}
+      ${opts}${fb}
+    </div></div>`;
+  if (q.kind === 'num') {
+    const inp = $('#numIn'), ok = $('#numOk');
+    if (inp && ok) { ok.addEventListener('click', submitNum); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitNum(); } }); if (!P.answered) setTimeout(() => inp.focus({ preventScroll: true }), 30); }
+  } else $$('.opt', main).forEach(b => b.addEventListener('click', () => answer(+b.dataset.i)));
+  const nx = $('#qNext'); if (nx) { nx.addEventListener('click', () => { Sfx.click(); nextQ(); }); if (P.answered) setTimeout(() => nx.focus({ preventScroll: true }), 30); }
+  if (sec && !P.answered) startQTimer(sec);
+}
+
+/* ---------- Results ---------- */
+function answerLabel(q, i) { if (i == null || i < 0) return t('noAnswer'); if (q.kind === 'num') return M(esc(i)); if (q.kind === 'visual') return t('triNo') + ' ' + (i + 1); return L(q.options[i].label); }
+function mistakesHTML() {
+  if (!P.mistakes.length) return `<p class="mt-4 font-extrabold text-emerald-600">✨ ${t('noMistake')}</p>`;
+  return `<div class="mt-5 text-start"><h3 class="font-black text-lg mb-2">📝 ${t('review')} (${P.mistakes.length})</h3><div class="space-y-2">` + P.mistakes.map(m => {
+    const q = m.q;
+    return `<div class="mistake"><div class="font-bold">${L(q.prompt)}</div>
+      <div class="text-sm mt-1"><span class="text-rose-600 font-extrabold">${t('yourAnswer')} : ${answerLabel(q, m.sel)}</span> · <span class="text-emerald-600 font-extrabold">${t('goodAnswer')} : ${answerLabel(q, q.answer)}</span></div>
+      <div class="text-sm text-slate-600 mt-1">${L(q.explain)}</div></div>`;
+  }).join('') + `</div></div>`;
+}
+function statsHTML() {
+  const acc = P.asked ? P.correct / P.asked : 1;
+  return `<div class="grid grid-cols-3 gap-2 mt-4">
+    <div class="stat"><div class="stat-v">${P.score}</div><div class="stat-k">${t('score')}</div></div>
+    <div class="stat"><div class="stat-v">${Math.round(acc * 100)}%</div><div class="stat-k">${t('precision')}</div></div>
+    <div class="stat"><div class="stat-v">${P.bestStreak}</div><div class="stat-k">${t('bestStreak')}</div></div></div>`;
+}
+function renderResult() {
+  const idx = LEVELS.findIndex(l => l.id === P.level.id), next = LEVELS[idx + 1], last = !next;
+  main.innerHTML = `<div class="max-w-2xl mx-auto card p-6 text-center">
+    <div id="starsRow" dir="ltr">${[0, 1, 2].map(i => `<span class="star-big" data-i="${i}">★</span>`).join('')}</div>
+    <h2 class="text-2xl sm:text-3xl font-black mt-2">${last ? '🏆 ' + t('victory') : t('levelDone')}</h2>
+    <p class="text-slate-500 font-bold">${L(P.level.title)}</p>
+    ${last ? `<p class="mt-2 font-extrabold text-indigo-600">${t('victorySub')}</p>` : ''}
+    ${statsHTML()}${mistakesHTML()}
+    <div class="mt-6 flex flex-wrap justify-center gap-2">
+      ${next ? `<button class="btn btn-primary" id="rNext" type="button">${t('nextLevel')} ${arrow()}</button>` : ''}
+      <button class="btn btn-ghost" id="rRetry" type="button">↺ ${t('retry')}</button>
+      <button class="btn btn-ghost" id="rMap" type="button">🗺️ ${t('toMap')}</button>
+    </div></div>`;
+  $$('.star-big').forEach(el => { const i = +el.dataset.i; if (i < P.stars) setTimeout(() => { el.classList.add('on'); Sfx.star(); if (i === P.stars - 1) FX.burst(70); }, 350 + i * 330); });
+  const rn = $('#rNext'); if (rn) rn.addEventListener('click', () => { Sfx.click(); startLevel(next.id); });
+  $('#rRetry').addEventListener('click', () => { Sfx.click(); startLevel(P.level.id); });
+  $('#rMap').addEventListener('click', () => { Sfx.click(); state.screen = 'map'; render(); });
+}
+function renderOver() {
+  const boss = P.mode === 'level';
+  main.innerHTML = `<div class="max-w-2xl mx-auto card p-6 text-center">
+    <div class="text-5xl">${boss ? '😤' : '💔'}</div>
+    <h2 class="text-2xl sm:text-3xl font-black mt-2">${boss ? t('bossFail') : t('gameOver')}</h2>
+    ${P.newRecord ? `<p class="mt-1 font-black text-amber-600">🏆 ${t('newRecord')}</p>` : ''}
+    ${statsHTML()}${mistakesHTML()}
+    <div class="mt-6 flex flex-wrap justify-center gap-2">
+      <button class="btn btn-primary" id="oRetry" type="button">↺ ${t('retry')}</button>
+      <button class="btn btn-ghost" id="oMap" type="button">🗺️ ${t('toMap')}</button>
+    </div></div>`;
+  $('#oRetry').addEventListener('click', () => { Sfx.click(); if (boss) startLevel(P.level.id); else startPractice(); });
+  $('#oMap').addEventListener('click', () => { Sfx.click(); state.screen = 'map'; render(); });
+}
+
+/* ================= Home & Map ================= */
+function heroSVG() {
+  return `<svg viewBox="0 0 560 200" class="w-full max-w-lg mx-auto">
+    <g style="animation:floaty 5s ease-in-out infinite">
+      <polygon points="20,165 135,165 62,50" fill="rgba(79,70,229,.25)" stroke="#4f46e5" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="230,60 345,60 302,175" fill="rgba(245,158,11,.3)" stroke="#d97706" stroke-width="5" stroke-linejoin="round"/>
+    </g>
+    <text x="182" y="122" text-anchor="middle" font-size="44" font-weight="900" fill="#6366f1">≅</text>
+    <g style="animation:floaty 6s ease-in-out infinite reverse">
+      <polygon points="400,165 455,165 422,100" fill="rgba(16,185,129,.25)" stroke="#059669" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="400,165 510,165 444,35" fill="none" stroke="#059669" stroke-width="5" stroke-linejoin="round" stroke-dasharray="10 8"/>
+    </g>
+    <text x="535" y="112" text-anchor="middle" font-size="40" font-weight="900" fill="#10b981">∼</text></svg>`;
+}
+function renderHome() {
+  main.innerHTML = `<div class="max-w-4xl mx-auto text-center">
+    <div class="mt-1">${heroSVG()}</div>
+    <h1 class="text-3xl sm:text-5xl font-black tracking-tight">${t('title')}</h1>
+    <p class="mt-2 text-lg sm:text-xl font-extrabold text-indigo-600">${t('subtitle')}</p>
+    <p class="mt-2 text-slate-600 font-semibold max-w-xl mx-auto">${t('tagline')}</p>
+    <div class="mt-6 grid sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+      <button class="mode-card mode-primary" data-go="map" type="button"><span class="text-3xl">🗺️</span><span class="mode-t">${t('adventure')}</span><span class="mode-s">${t('adventureSub')}</span></button>
+      <button class="mode-card" data-go="practice" type="button"><span class="text-3xl">⚡</span><span class="mode-t">${t('practice')}</span><span class="mode-s">${t('practiceSub')}</span></button>
+      <button class="mode-card" data-go="lab" type="button"><span class="text-3xl">🔬</span><span class="mode-t">${t('lab')}</span><span class="mode-s">${t('labSub')}</span></button>
+    </div>
+    <div class="mt-5 flex items-center justify-center gap-3 flex-wrap text-sm font-extrabold text-slate-500">
+      <span class="pill">🏆 ${t('bestPractice')} : ${save.bestPractice}</span>
+      <span class="pill">⭐ ${t('totalStars')} : ${totalStars()} / 12</span>
+    </div></div>`;
+  $$('[data-go]', main).forEach(b => b.addEventListener('click', () => { Sfx.click(); const d = b.dataset.go; if (d === 'practice') startPractice(); else { state.screen = d; render(); } }));
+}
+function renderMap() {
+  const cards = LEVELS.map((lv, i) => {
+    const rec = save.levels[lv.id], prev = i > 0 ? save.levels[LEVELS[i - 1].id] : null;
+    const unlocked = i === 0 || save.unlockAll || !!(prev && prev.done), st = rec ? rec.stars : 0;
+    return `<div class="island ${unlocked ? '' : 'locked'}">
+      <div class="island-ic">${ISLAND_ICONS[i]}</div>
+      <div class="flex-1 min-w-0">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">${t('level')} ${i + 1}</div>
+        <h3 class="text-lg font-black">${L(lv.title)}</h3>
+        <p class="text-sm text-slate-600 font-semibold">${L(lv.desc)}</p>
+        <div class="mt-2 flex items-center gap-2"><span class="stars" dir="ltr">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</span>${rec && rec.done ? `<span class="text-xs font-extrabold text-emerald-600">✓ ${t('done')}</span>` : ''}</div>
+      </div>
+      <button class="btn ${unlocked ? 'btn-primary' : 'btn-ghost'} self-center" data-lv="${lv.id}" type="button" ${unlocked ? '' : 'disabled'} title="${unlocked ? '' : t('locked')}">${unlocked ? t('play') : '🔒'}</button></div>`;
+  }).join('');
+  main.innerHTML = `<div class="max-w-3xl mx-auto">
+    <h1 class="text-2xl sm:text-3xl font-black text-center">${t('mapTitle')}</h1>
+    <p class="text-center text-slate-500 font-semibold mt-1">${t('mapSub')}</p>
+    <div class="mt-4 space-y-3">${cards}</div>
+    <div class="mt-5 flex justify-center gap-4 flex-wrap text-sm font-extrabold">
+      ${save.unlockAll ? '' : `<button class="text-indigo-600 underline" id="unlockAll" type="button">🔓 ${t('unlockAll')}</button>`}
+      <button class="text-slate-400 underline" id="resetProg" type="button">${t('resetProgress')}</button>
+    </div></div>`;
+  $$('[data-lv]', main).forEach(b => b.addEventListener('click', () => { Sfx.click(); startLevel(b.dataset.lv); }));
+  const ua = $('#unlockAll'); if (ua) ua.addEventListener('click', () => { save.unlockAll = true; persist(); Sfx.click(); render(); });
+  $('#resetProg').addEventListener('click', () => { if (window.confirm(t('resetConfirm'))) { save.levels = {}; save.unlockAll = false; save.bestPractice = 0; persist(); render(); } });
+}
+
+/* ================= Lab ================= */
+const LAB = { pts: [[230, 250], [380, 250], [300, 140]], type: 'hom', k: 1.5, ang: 50, O: [200, 330], axisX: 320, vec: [170, -30], show: true };
+function labImage() {
+  const l = LAB;
+  if (l.type === 'trans') return transPts(l.pts, l.vec[0], l.vec[1]);
+  if (l.type === 'rot') return rotPts(l.pts, l.ang, l.O);
+  if (l.type === 'refl') return l.pts.map(p => [2 * l.axisX - p[0], p[1]]);
+  return scalePts(l.pts, l.k, l.O);
+}
+function labRefresh() {
+  const l = LAB, img = labImage(), svg = $('#labSvg'); if (!svg) return;
+  let g = '';
+  if (l.type === 'hom') {
+    for (let i = 0; i < 3; i++) { const e = l.k >= 1 ? img[i] : l.pts[i]; g += `<line x1="${f1(l.O[0])}" y1="${f1(l.O[1])}" x2="${f1(e[0])}" y2="${f1(e[1])}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>`; }
+  } else if (l.type === 'rot') {
+    for (let i = 0; i < 3; i++) g += `<line x1="${f1(l.pts[i][0])}" y1="${f1(l.pts[i][1])}" x2="${f1(img[i][0])}" y2="${f1(img[i][1])}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>`;
+  } else if (l.type === 'refl') {
+    g += `<line x1="${l.axisX}" y1="10" x2="${l.axisX}" y2="430" stroke="#0f172a" stroke-width="3" stroke-dasharray="10 7"/>`;
+  } else {
+    for (let i = 0; i < 3; i++) g += `<line x1="${f1(l.pts[i][0])}" y1="${f1(l.pts[i][1])}" x2="${f1(img[i][0])}" y2="${f1(img[i][1])}" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+  }
+  const s1 = triSides(l.pts).map(v => fmt(v * .05)), s2 = triSides(img).map(v => fmt(v * .05));
+  g += triSVG(l.pts, { ...BLUE, names: ABC, sides: l.show ? s1 : null, fs: 17, sw: 3.5 });
+  g += triSVG(img, { ...ORANGE, names: ABC2, sides: l.show ? s2 : null, fs: 17, sw: 3.5, txt: '#92400e' });
+  if (l.type === 'hom' || l.type === 'rot') g += `<circle cx="${f1(l.O[0])}" cy="${f1(l.O[1])}" r="5" fill="#0f172a"/><text class="lbl" x="${f1(l.O[0] - 16)}" y="${f1(l.O[1] + 14)}" font-size="17" fill="#0f172a">O</text>`;
+  $('#labShapes').innerHTML = g;
+  ['labV0', 'labV1', 'labV2'].forEach((id, i) => { const c = $('#' + id); c.setAttribute('cx', f1(l.pts[i][0])); c.setAttribute('cy', f1(l.pts[i][1])); });
+  const o = $('#labO'); o.setAttribute('cx', f1(l.O[0])); o.setAttribute('cy', f1(l.O[1])); o.style.display = (l.type === 'hom' || l.type === 'rot') ? '' : 'none';
+  const ax = $('#labAxisH'); ax.setAttribute('cx', l.axisX); ax.setAttribute('cy', 40); ax.style.display = l.type === 'refl' ? '' : 'none';
+  const gr = $('#labGrab'); gr.setAttribute('points', polyPoints(img)); gr.style.display = l.type === 'trans' ? '' : 'none';
+  const a1 = triAngles(l.pts), a2 = triAngles(img);
+  const row = (name, s, a, col) => `<tr><th style="color:${col}" dir="ltr">${name}</th>` + s.map(v => `<td>${v}</td>`).join('') + a.map(v => `<td>${fmtInt(v)}°</td>`).join('') + `</tr>`;
+  $('#labTable').innerHTML = `<table class="lab-tbl" dir="ltr"><thead><tr><th></th><th>AB</th><th>BC</th><th>CA</th><th>∠A</th><th>∠B</th><th>∠C</th></tr></thead><tbody>${row('ABC', s1, a1, '#4f46e5')}${row("A'B'C'", s2, a2, '#d97706')}</tbody></table><p class="text-xs text-slate-400 font-bold mt-1 text-center">${t('lengthsCm')}</p>`;
+  $('#labNote').innerHTML = l.type === 'hom' ? `<div class="fb fb-ok">${t('labSim', { k: fmt(l.k) })}</div>` : `<div class="fb" style="background:#eef2ff;border:2px solid #c7d2fe;color:#3730a3">${t('labIso')}</div>`;
+}
+function labControls() {
+  const l = LAB; let h = '';
+  if (l.type === 'rot') h = `<div class="slider-row"><span>${t('angle')}</span><input type="range" id="labS" min="-180" max="180" step="5" value="${l.ang}"><output class="w-14 text-center" dir="ltr">${l.ang}°</output></div>`;
+  else if (l.type === 'hom') h = `<div class="slider-row"><b>k</b><input type="range" id="labS" min="0.2" max="2.5" step="0.1" value="${l.k}"><output class="w-14 text-center" dir="ltr">${fmt(l.k)}</output></div>`;
+  else if (l.type === 'refl') h = `<div class="slider-row"><span>${t('axis')}</span><input type="range" id="labS" min="60" max="580" step="5" value="${l.axisX}"><output class="w-14 text-center" dir="ltr">${l.axisX}</output></div>`;
+  else h = `<p class="text-sm font-bold text-slate-500 mt-2">${t('labTransHelp')}</p>`;
+  $('#labCtl').innerHTML = h;
+  const s = $('#labS');
+  if (s) s.addEventListener('input', e => {
+    const v = +e.target.value;
+    if (l.type === 'rot') { l.ang = v; s.nextElementSibling.textContent = v + '°'; }
+    else if (l.type === 'hom') { l.k = v; s.nextElementSibling.textContent = fmt(v); }
+    else { l.axisX = v; s.nextElementSibling.textContent = v; }
+    labRefresh();
+  });
+}
+function renderLab() {
+  const l = LAB;
+  const types = [['trans', 'trans'], ['rot', 'rot'], ['refl', 'refl'], ['hom', 'hom']];
+  main.innerHTML = `<div class="max-w-5xl mx-auto grid lg:grid-cols-[1.6fr_1fr] gap-4">
+    <div class="card p-3 sm:p-4">
+      <svg id="labSvg" viewBox="0 0 640 440" class="w-full block rounded-xl bg-slate-50 select-none" style="touch-action:none">
+        <g id="labShapes" pointer-events="none"></g>
+        <polygon id="labGrab" fill="transparent" style="cursor:move"/>
+        <circle id="labO" r="13" fill="transparent" class="handle"/>
+        <circle id="labAxisH" r="13" fill="transparent" class="handle"/>
+        <circle id="labV0" r="12" fill="#4f46e5" stroke="#fff" stroke-width="3" class="handle"/>
+        <circle id="labV1" r="12" fill="#4f46e5" stroke="#fff" stroke-width="3" class="handle"/>
+        <circle id="labV2" r="12" fill="#4f46e5" stroke="#fff" stroke-width="3" class="handle"/>
+      </svg>
+      <p class="text-xs text-slate-500 font-semibold mt-2">${t('labHelp')}</p>
+    </div>
+    <div class="card p-4">
+      <h2 class="text-xl font-black">🔬 ${t('lab')}</h2>
+      <div class="grid grid-cols-2 gap-2 mt-3">${types.map(x => `<button class="btn ${l.type === x[0] ? 'btn-primary' : 'btn-ghost'} text-sm" data-type="${x[0]}" type="button">${t(x[1])}</button>`).join('')}</div>
+      <div id="labCtl" class="mt-3"></div>
+      <label class="flex items-center gap-2 mt-3 font-bold text-sm cursor-pointer"><input type="checkbox" id="labShow" ${l.show ? 'checked' : ''} class="w-4 h-4 accent-indigo-600">${t('showMeasures')}</label>
+      <div id="labTable" class="mt-3"></div>
+      <div id="labNote" class="mt-3"></div>
+      <button class="btn btn-ghost mt-3" id="labReset" type="button">↺ ${t('reset')}</button>
+    </div></div>`;
+  const svg = $('#labSvg');
+  [0, 1, 2].forEach(i => drag(svg, $('#labV' + i), pt => {
+    const q = [clamp(pt[0], 20, 620), clamp(pt[1], 20, 420)];
+    if (l.pts.every((o, j) => j === i || dist(o, q) > 30)) { l.pts[i] = q; labRefresh(); }
+  }));
+  drag(svg, $('#labO'), pt => { l.O = [clamp(pt[0], 10, 630), clamp(pt[1], 10, 430)]; labRefresh(); });
+  drag(svg, $('#labAxisH'), pt => { l.axisX = clamp(pt[0], 60, 580); const s = $('#labS'); if (s) { s.value = l.axisX; s.nextElementSibling.textContent = l.axisX; } labRefresh(); });
+  drag(svg, $('#labGrab'), pt => { const c = centroid(l.pts); l.vec = [pt[0] - l.goff[0] - c[0], pt[1] - l.goff[1] - c[1]]; labRefresh(); }, null, pt => { const c = centroid(labImage()); l.goff = [pt[0] - c[0], pt[1] - c[1]]; });
+  $$('[data-type]', main).forEach(b => b.addEventListener('click', () => { l.type = b.dataset.type; Sfx.click(); renderLab(); }));
+  $('#labShow').addEventListener('change', e => { l.show = e.target.checked; labRefresh(); });
+  $('#labReset').addEventListener('click', () => { Sfx.click(); Object.assign(l, { pts: [[230, 250], [380, 250], [300, 140]], k: 1.5, ang: 50, O: [200, 330], axisX: 320, vec: [170, -30] }); renderLab(); });
+  labControls(); labRefresh();
+}
+
+/* ================= Render & events ================= */
+function renderHeader() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('title') + ' — ' + t('subtitle');
+  $('#brandTitle').textContent = t('title');
+  $('#langFr').classList.toggle('on', lang === 'fr');
+  $('#langAr').classList.toggle('on', lang === 'ar');
+  $('#soundBtn').textContent = save.sound ? '🔊' : '🔇';
+  $('#soundBtn').title = t('sound');
+  $('#homeBtn').classList.toggle('hidden', state.screen === 'home');
+  $('#homeBtn').title = t('home');
+  $('#footer').textContent = t('footer');
+}
+function render() {
+  clearTimers();
+  renderHeader();
+  switch (state.screen) {
+    case 'home': renderHome(); break;
+    case 'map': renderMap(); break;
+    case 'play': renderPlay(); break;
+    case 'result': renderResult(); break;
+    case 'over': renderOver(); break;
+    case 'lab': renderLab(); break;
+  }
+  window.scrollTo(0, 0);
+}
+function renderPlay() {
+  if (P.mode === 'practice') return renderQuiz();
+  const st = curStep();
+  if (st.type === 'lesson') return renderLesson(st.id, FIG.idx);
+  if (st.type === 'superpose') return renderSuperpose();
+  if (st.type === 'homothety') return renderHomothety();
+  return renderQuiz();
+}
+function setLang(l) { lang = l; save.lang = l; persist(); render(); }
+
+$('#langFr').addEventListener('click', () => { Sfx.click(); setLang('fr'); });
+$('#langAr').addEventListener('click', () => { Sfx.click(); setLang('ar'); });
+$('#soundBtn').addEventListener('click', () => { save.sound = !save.sound; Sfx.setMuted(!save.sound); persist(); if (save.sound) Sfx.click(); renderHeader(); });
+$('#homeBtn').addEventListener('click', () => { Sfx.click(); state.screen = 'home'; render(); });
+$('#brandBtn').addEventListener('click', () => { Sfx.click(); state.screen = 'home'; render(); });
+
+document.addEventListener('keydown', e => {
+  if (state.screen !== 'play' || !P) return;
+  const st = curStep(), type = P.mode === 'practice' ? 'practice' : st.type;
+  if (type === 'quiz' || type === 'boss' || type === 'practice') {
+    if (P.answered) { if (e.key === 'Enter') { e.preventDefault(); nextQ(); } }
+    else if (P.q.kind !== 'num') { const n = parseInt(e.key, 10); if (n >= 1 && n <= P.q.options.length) { e.preventDefault(); answer(n - 1); } }
+  } else if (type === 'superpose' && !MG.s.done) {
+    const s = MG.s, p = s.p, step = e.shiftKey ? 12 : 5; let used = true;
+    if (e.key === 'ArrowLeft') p.x -= step; else if (e.key === 'ArrowRight') p.x += step; else if (e.key === 'ArrowUp') p.y -= step; else if (e.key === 'ArrowDown') p.y += step;
+    else if (e.key === 'r' || e.key === 'R') p.rot += 5; else if (e.key === 'f' || e.key === 'F') { p.flip = !p.flip; $('#supPoly').setAttribute('points', polyPoints(s.local.map(q => [p.flip ? -q[0] : q[0], q[1]]))); }
+    else used = false;
+    if (used) { e.preventDefault(); p.x = clamp(p.x, 90, 550); p.y = clamp(p.y, 115, 315); supUpdate(); supCheck(); }
+  } else if (type === 'homothety' && !MG.s.done) {
+    const p = MG.s.p, step = e.shiftKey ? 12 : 5; let used = true;
+    if (e.key === 'ArrowLeft') p.cx -= step; else if (e.key === 'ArrowRight') p.cx += step; else if (e.key === 'ArrowUp') p.cy -= step; else if (e.key === 'ArrowDown') p.cy += step;
+    else if (e.key === '+' || e.key === '=') p.k = Math.min(2.5, Math.round((p.k + .05) * 100) / 100); else if (e.key === '-' || e.key === '_') p.k = Math.max(.5, Math.round((p.k - .05) * 100) / 100);
+    else used = false;
+    if (used) { e.preventDefault(); p.cx = clamp(p.cx, 40, 600); p.cy = clamp(p.cy, 40, 360); homUpdate(); homCheck(); }
+  }
+});
+
+/* ================= Init ================= */
+loadSave();
+lang = save.lang;
+Sfx.setMuted(!save.sound);
+FX.init();
+render();
+})();
+</script>
+</body>
+</html>
